@@ -167,10 +167,10 @@ STATICFILES_DIRS = [
 ]
 # Khai báo STATIC_ROOT cho Render collectstatic
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-# Kích hoạt tính năng nén và cache của Whitenoise
+# Kích hoạt tính năng nén và cache của Whitenoise (Bỏ Manifest để tránh lỗi 500 nếu thiếu file)
 STORAGES = {
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
 }
 

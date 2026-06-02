@@ -1,0 +1,1314 @@
+[
+{
+    "model": "sessions.session",
+    "pk": "165a0b4gxetlztnrhnj37gq3loopd95k",
+    "fields": {
+        "session_data": ".eJxVjDsOglAQAO-ytXlZFgGX0t4zkP0hqIGEB5Xx7oaEQtuZybyhk20dui3H0o0OLVAJp1-oYs-YduMPme5zsnlal1HTnqTD5nSbPV7Xo_0bDJIHaKExcg5krkULNUa89NaoBfWVETuyhiOL9nqmKMmY6ooc0Vm4UIfPFymUOO8:1w2IXl:AuiHA3ZbBXc6D84USwKvoxSyno1oOr2493EBjfcKCaw",
+        "expire_date": "2026-03-31T00:44:21.728Z"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "3l5z9w13oijaofe67xqhs4knkl8jqic2",
+    "fields": {
+        "session_data": ".eJxVjjsOwjAQBe_iGln-7RJT0ucM0dq7IQFkS3FSIe4OkVJA-2Y0ei810LZOw9ZkGWZWF-W8Ov2OifJDyk74TuVWda5lXeakd0UftOm-sjyvh_sXmKhNezdBIPCdyZyiYDLYASFQF8EF4RxZxtEGI2QooI32nD16dIA2s3xfvT8HODfQ:1wJCC5:LHQoeeanCbfIMM_SQjpom6ndnVGxgj34WQEPy6OXXTM",
+        "expire_date": "2026-05-16T15:23:49.297Z"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "46685p9pogh9ub80s402or3nqtn0lwsc",
+    "fields": {
+        "session_data": ".eJxVjEEOwiAQRe_C2hBmnAq4dO8ZyABTqRpISrsy3l2bdKHb_977LxV4XUpYu8xhyuqsTqgOv2Pk9JC6kXznems6tbrMU9Sbonfa9bVleV529--gcC_f2oBxxvKQzDH66B2R9zaBWHYoCIJiYYwjDJgFCQEZvBOXyLhkyZJ6fwDk_DcY:1wUQW2:FR2Lh7x5jga8ODMEfdYbAlfD6CWlxKlUQ4MGJwb_ELY",
+        "expire_date": "2026-06-16T14:54:50.990Z"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "divytjs7k1iur55o7g281uwt388fjz7l",
+    "fields": {
+        "session_data": ".eJxVjDsOglAQAO-ytXlZFgGX0t4zkP0hqIGEB5Xx7oaEQtuZybyhk20dui3H0o0OLVAJp1-oYs-YduMPme5zsnlal1HTnqTD5nSbPV7Xo_0bDJIHaKExcg5krkULNUa89NaoBfWVETuyhiOL9nqmKMmY6ooc0Vm4UIfPFymUOO8:1vwjC8:hWc5x83wshzMDg01O9iPOnoSIqwbhHWQSfE_QE_agcw",
+        "expire_date": "2026-03-15T15:59:00.575Z"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "kaubcfwlr1o2xwrmanxo3v0srymbp44b",
+    "fields": {
+        "session_data": ".eJxVjEEOwiAQAP_C2ZDuQhfw6L1vIAtsbdXQpLQn499Nkx70OjOZt4q8b1Pcm6xxLuqqENTlFybOT6mHKQ-u90XnpW7rnPSR6NM2PSxFXrez_RtM3Kbjazxwl0bP3JOTnKAnCk7YB8CReiFEa9haC4aCdJ4COsiueANjQKs-X-qnNsQ:1w2IX5:2E-gHle0X_H6dYZEcayxUR0XNvyYbvkYSZbWQ-Pyp3s",
+        "expire_date": "2026-03-31T00:43:39.814Z"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "w7fnc0ihbjgo534lmg15bdx30804tsxf",
+    "fields": {
+        "session_data": ".eJxVjjsOwjAQBe_iGln-7RJT0ucM0dq7IQFkS3FSIe4OkVJA-2Y0ei810LZOw9ZkGWZWF-W8Ov2OifJDyk74TuVWda5lXeakd0UftOm-sjyvh_sXmKhNezdBIPCdyZyiYDLYASFQF8EF4RxZxtEGI2QooI32nD16dIA2s3xfvT8HODfQ:1wEqMe:9M6NUphIiU-rJOGYIQcKjWGlKYEh9MRxJENCBKzoCGk",
+        "expire_date": "2026-05-04T15:16:44.686Z"
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$zYRXo6CZDM3G9y9GDit7Y2$HDkPVusMOawbPX0nu/JZgDJP/FTwZzggvhMX69bV2rI=",
+        "last_login": "2026-06-02T14:52:57.244Z",
+        "is_superuser": false,
+        "username": "johnbui_0",
+        "first_name": "John",
+        "last_name": "Lê",
+        "email": "johnbui@example.net",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:21.736Z",
+        "role": "seeker",
+        "phone_number": "(01) 9608 2614",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$Vyn6RloSVI30Df9lgnAduD$Zu9FlvVIzV54cAd4hxPmpUC/1p3TuYjtTP1jIb0B6Ko=",
+        "last_login": "2026-06-02T14:54:50.985Z",
+        "is_superuser": false,
+        "username": "jane74_1",
+        "first_name": "John",
+        "last_name": "Dương",
+        "email": "gduong@example.com",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:22.556Z",
+        "role": "landlord",
+        "phone_number": "(06) 3510 3862",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$npCp98EDRXLtUTuzs4nznw$SioxuKoPaCGe1EpZY19tdAYsT/s/yt611RmCVG7xqZw=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "nguyenjohn_2",
+        "first_name": "Jane",
+        "last_name": "Mai",
+        "email": "xvu@example.org",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:23.327Z",
+        "role": "seeker",
+        "phone_number": "07 4110 9368",
+        "avatar": "",
+        "gender": "M",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$VvDRw63OHmckN1zUpU4a1q$2leAWGylh78GVCNR7i2BnHOnkcAYNS5DXHwXHFGqkEk=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "john21_3",
+        "first_name": "Jane",
+        "last_name": "Bùi",
+        "email": "phamjane@example.com",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:24.057Z",
+        "role": "seeker",
+        "phone_number": "+84-30-265307",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$T74niCEHtcejFEdfo42Y2z$JHr23yRvqAOhHH75TbkvNU5AyM0FUHS68+HaLQ6mXes=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "qle_4",
+        "first_name": "Jane",
+        "last_name": "Dương",
+        "email": "janevu@example.net",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:24.775Z",
+        "role": "seeker",
+        "phone_number": "(03)186-0730",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$RHi3lP75okqzlB2WPuAoEq$a/kcMfK5fT+SLa7id/bNq0Bf+zVwmwBTj9nFdQNYGFI=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "janepham_5",
+        "first_name": "Jane",
+        "last_name": "Trần",
+        "email": "xduong@example.org",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:25.517Z",
+        "role": "seeker",
+        "phone_number": "(06) 4960 2686",
+        "avatar": "",
+        "gender": "M",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$YH5mT6CEoIcXq1GxIHphKk$Jzo6E/dluggIgFrtXMLjetfNvTprtQb7kG9fT9D3XGU=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "nguyenjane_6",
+        "first_name": "John",
+        "last_name": "Bùi",
+        "email": "johndang@example.net",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:26.476Z",
+        "role": "seeker",
+        "phone_number": "07 9329057",
+        "avatar": "",
+        "gender": "M",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$vCxYuFAXJahgxO00jV7bkW$kMCCpcOPJJBoOg1YtfXtgjKZPLbFcDnRf+UGExOxkEY=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "johnbui_7",
+        "first_name": "Jane",
+        "last_name": "Mai",
+        "email": "jane06@example.net",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:27.411Z",
+        "role": "landlord",
+        "phone_number": "03 4247620",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$QTwsD40a4LkhLhCUsw15Zd$LHMHzfRPGczwHGZcz1kyzkOnmGHWTkPb9rAOY8ObgWY=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "qbui_8",
+        "first_name": "John",
+        "last_name": "Lê",
+        "email": "john60@example.com",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:28.346Z",
+        "role": "seeker",
+        "phone_number": "(07)830-2994",
+        "avatar": "",
+        "gender": "M",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$SWjgkVSianb2vwGJuN0eGA$0BsoYu86HxV5ogTR7bepvFe7EdAuhZwi7ccTwtwODms=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "nguyenjohn_9",
+        "first_name": "Jane",
+        "last_name": "Trần",
+        "email": "janenguyen@example.org",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:29.275Z",
+        "role": "landlord",
+        "phone_number": "+84 93 7244866",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$Ns4ulEw5sbozqL15fNa24O$1e+SFMIC87b6BTpkTe42zVviLKODxai0QDUoFyf9ZjU=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "gvu_10",
+        "first_name": "John",
+        "last_name": "Nguyễn",
+        "email": "johnbui@example.net",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:30.198Z",
+        "role": "landlord",
+        "phone_number": "08 7480087",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$qf2jeePUYmQFrLHGLv40Xh$wE4etAoF3D7ZyvDQR1R7fAOhfIfF3v6cJBPfbNglLyo=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "john49_11",
+        "first_name": "Jane",
+        "last_name": "Hoàng",
+        "email": "tranjane@example.org",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:31.140Z",
+        "role": "seeker",
+        "phone_number": "+84 69 4586104",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$rHNikyNAx45R2vDSh2zeNw$p8F2U8pafXZztsdUUpxafRjtwCOWb/lOlJNRcSPHxLY=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "hoangjohn_12",
+        "first_name": "Jane",
+        "last_name": "Hoàng",
+        "email": "johnbui@example.net",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:32.076Z",
+        "role": "seeker",
+        "phone_number": "(01) 2900 4676",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$n9vZpl8CxNQVS5fb8AC3Yq$2NgVHyRHHfw6cLkeDT6XZehFVGWY4+/2j0bi6tO7ViQ=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "lejohn_13",
+        "first_name": "Jane",
+        "last_name": "Hoàng",
+        "email": "fle@example.org",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:33.017Z",
+        "role": "seeker",
+        "phone_number": "+84-03-745 0404",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$1kin94bbPgZPWjAtrguGTZ$J7Bgeviq0sYViqvMjYFsIyHT4Za72qGY4sxeIuOF/9Y=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "dangjane_14",
+        "first_name": "Jane",
+        "last_name": "Hoàng",
+        "email": "john52@example.net",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:33.913Z",
+        "role": "landlord",
+        "phone_number": "03 5547 0349",
+        "avatar": "",
+        "gender": "M",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$ADW5S4eA1rOcCRUEUr192O$h3yF82nCMwKmAHRTlsvnhKdlEDoQO/mUxgMCGOIe4uc=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "lejohn_15",
+        "first_name": "John",
+        "last_name": "Dương",
+        "email": "johntran@example.com",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:34.847Z",
+        "role": "seeker",
+        "phone_number": "05 9079667",
+        "avatar": "",
+        "gender": "M",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$5f12qdDfxvwv6VdvSntR4C$ZjKiyzk8sNwYPK7PUmUVTyMmrqmc8mKM+0bhyUxjOhM=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "janetran_16",
+        "first_name": "Jane",
+        "last_name": "Phạm",
+        "email": "janevu@example.net",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:35.782Z",
+        "role": "landlord",
+        "phone_number": "(09) 7894 9493",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$WdDUyqmR9f575lCkq4eBKI$+lkiv0vRA7R8J46+Qe+7bH2vIKU+GZdSF9NJWlTh/jY=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "johnvu_17",
+        "first_name": "John",
+        "last_name": "Nguyễn",
+        "email": "john34@example.org",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:36.680Z",
+        "role": "landlord",
+        "phone_number": "01 1741424",
+        "avatar": "",
+        "gender": "M",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$WSMKCDhr3ZFmOGU9Xt8Oky$KvKTO6N92SiKrhVm26foa6+kggx0t4KedZ1Nfmh80Mg=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "hoangjane_18",
+        "first_name": "John",
+        "last_name": "Hoàng",
+        "email": "jane70@example.net",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:37.644Z",
+        "role": "landlord",
+        "phone_number": "(07) 2874 6700",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.user",
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$B0sCuFtj4XHo71pbZBfgml$fC6agnqVFbdBAy9Nu1FF0GR6nuXsDXyo+5Ozxbd15/I=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "dangjohn_19",
+        "first_name": "Jane",
+        "last_name": "Hoàng",
+        "email": "phoang@example.com",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-06-02T12:44:38.573Z",
+        "role": "seeker",
+        "phone_number": "+84 18 0574601",
+        "avatar": "",
+        "gender": "F",
+        "is_smoking": false,
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "core.room",
+    "pk": 41,
+    "fields": {
+        "owner": [
+            "johnbui_7"
+        ],
+        "title": "Phòng trọ ở kiệt rộng an ninh tại đường Trần Cao Vân, an ninh cực tốt có camera 24/7",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Trần Cao Vân. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "2500000.00",
+        "area": 35.0,
+        "address": "Số 63 K73/35 đường Trần Cao Vân, Quận Ngũ Hành Sơn, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": true,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:39.471Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 42,
+    "fields": {
+        "owner": [
+            "janetran_16"
+        ],
+        "title": "Phòng trọ khép kín mới xây tại đường Điện Biên Phủ, phòng rộng rãi thoáng mát sạch sẽ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Điện Biên Phủ. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "2500000.00",
+        "area": 19.0,
+        "address": "Số 96 K18/9 đường Điện Biên Phủ, Quận Cẩm Lệ, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": false,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:40.302Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 43,
+    "fields": {
+        "owner": [
+            "dangjane_14"
+        ],
+        "title": "Phòng trọ ở kiệt rộng an ninh tại đường Nam Kỳ Khởi Nghĩa, an ninh cực tốt có camera 24/7",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Nam Kỳ Khởi Nghĩa. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "3600000.00",
+        "area": 24.0,
+        "address": "Số 109 K16/3 đường Nam Kỳ Khởi Nghĩa, Quận Sơn Trà, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": true,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:40.834Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 44,
+    "fields": {
+        "owner": [
+            "nguyenjohn_9"
+        ],
+        "title": "Phòng trọ giá rẻ cho sinh viên tại đường Nguyễn Hoàng, điện nước giá nhà nước",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Nguyễn Hoàng. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "3700000.00",
+        "area": 16.0,
+        "address": "Số 115 K45/49 đường Nguyễn Hoàng, Quận Sơn Trà, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": true,
+        "has_parking": true,
+        "status": "rented",
+        "created_at": "2026-06-02T12:44:41.410Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 45,
+    "fields": {
+        "owner": [
+            "jane74_1"
+        ],
+        "title": "Phòng trọ khép kín mới xây tại đường Châu Thị Tế, điện nước giá nhà nước",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Châu Thị Tế. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "4000000.00",
+        "area": 17.0,
+        "address": "Số 136 K90/11 đường Châu Thị Tế, Quận Cẩm Lệ, TP. Đà Nẵng",
+        "has_wifi": true,
+        "has_ac": false,
+        "has_parking": false,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:41.971Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 46,
+    "fields": {
+        "owner": [
+            "gvu_10"
+        ],
+        "title": "Kí túc xá cao cấp đầy đủ tiện nghi tại đường Âu Cơ, điện nước giá nhà nước",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Âu Cơ. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "1700000.00",
+        "area": 32.0,
+        "address": "Số 125 K94/49 đường Âu Cơ, Quận Thanh Khê, TP. Đà Nẵng",
+        "has_wifi": true,
+        "has_ac": false,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:43.090Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 47,
+    "fields": {
+        "owner": [
+            "dangjane_14"
+        ],
+        "title": "Phòng trọ giá rẻ cho sinh viên tại đường Ngô Thì Nhậm, phòng rộng rãi thoáng mát sạch sẽ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Ngô Thì Nhậm. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "2800000.00",
+        "area": 32.0,
+        "address": "Số 112 K35/20 đường Ngô Thì Nhậm, Quận Sơn Trà, TP. Đà Nẵng",
+        "has_wifi": true,
+        "has_ac": true,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:44.016Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 48,
+    "fields": {
+        "owner": [
+            "hoangjane_18"
+        ],
+        "title": "Chung cư mini full nội thất tại đường Ngũ Hành Sơn, gần trạm xe buýt và chợ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Ngũ Hành Sơn. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "2100000.00",
+        "area": 29.0,
+        "address": "Số 60 K64/49 đường Ngũ Hành Sơn, Quận Thanh Khê, TP. Đà Nẵng",
+        "has_wifi": true,
+        "has_ac": true,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:44.634Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 49,
+    "fields": {
+        "owner": [
+            "gvu_10"
+        ],
+        "title": "Phòng trọ khép kín mới xây tại đường Châu Thị Tế, gần trạm xe buýt và chợ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Châu Thị Tế. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "3900000.00",
+        "area": 16.0,
+        "address": "Số 121 K30/38 đường Châu Thị Tế, Quận Hải Châu, TP. Đà Nẵng",
+        "has_wifi": true,
+        "has_ac": true,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:45.262Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 50,
+    "fields": {
+        "owner": [
+            "johnvu_17"
+        ],
+        "title": "Phòng trọ khép kín mới xây tại đường Nam Kỳ Khởi Nghĩa, giờ giấc tự do không chung chủ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Nam Kỳ Khởi Nghĩa. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "1900000.00",
+        "area": 24.0,
+        "address": "Số 127 K10/46 đường Nam Kỳ Khởi Nghĩa, Quận Hải Châu, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": false,
+        "has_parking": false,
+        "status": "rented",
+        "created_at": "2026-06-02T12:44:45.762Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 51,
+    "fields": {
+        "owner": [
+            "nguyenjohn_9"
+        ],
+        "title": "Chung cư mini full nội thất tại đường Nguyễn Văn Linh, gần trạm xe buýt và chợ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Nguyễn Văn Linh. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "4400000.00",
+        "area": 22.0,
+        "address": "Số 89 K51/33 đường Nguyễn Văn Linh, Quận Hải Châu, TP. Đà Nẵng",
+        "has_wifi": true,
+        "has_ac": false,
+        "has_parking": false,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:46.137Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 52,
+    "fields": {
+        "owner": [
+            "dangjane_14"
+        ],
+        "title": "Kí túc xá cao cấp đầy đủ tiện nghi tại đường Trần Cao Vân, phòng rộng rãi thoáng mát sạch sẽ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Trần Cao Vân. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "2400000.00",
+        "area": 16.0,
+        "address": "Số 58 K60/41 đường Trần Cao Vân, Quận Cẩm Lệ, TP. Đà Nẵng",
+        "has_wifi": true,
+        "has_ac": true,
+        "has_parking": false,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:47.190Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 53,
+    "fields": {
+        "owner": [
+            "hoangjane_18"
+        ],
+        "title": "Phòng trọ khép kín mới xây tại đường Nguyễn Văn Linh, điện nước giá nhà nước",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Nguyễn Văn Linh. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "4000000.00",
+        "area": 26.0,
+        "address": "Số 114 K87/12 đường Nguyễn Văn Linh, Quận Liên Chiểu, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": true,
+        "has_parking": false,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:47.728Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 54,
+    "fields": {
+        "owner": [
+            "hoangjane_18"
+        ],
+        "title": "Căn hộ Studio có ban công cực thoáng tại đường Trần Cao Vân, phòng rộng rãi thoáng mát sạch sẽ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Trần Cao Vân. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "2500000.00",
+        "area": 23.0,
+        "address": "Số 121 K61/26 đường Trần Cao Vân, Quận Sơn Trà, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": false,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:48.404Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 55,
+    "fields": {
+        "owner": [
+            "hoangjane_18"
+        ],
+        "title": "Phòng trọ giá rẻ cho sinh viên tại đường Tôn Đức Thắng, gần trạm xe buýt và chợ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Tôn Đức Thắng. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "3100000.00",
+        "area": 19.0,
+        "address": "Số 188 K58/9 đường Tôn Đức Thắng, Quận Sơn Trà, TP. Đà Nẵng",
+        "has_wifi": true,
+        "has_ac": true,
+        "has_parking": false,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:48.756Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 56,
+    "fields": {
+        "owner": [
+            "nguyenjohn_9"
+        ],
+        "title": "Kí túc xá cao cấp đầy đủ tiện nghi tại đường Ngô Thì Nhậm, giờ giấc tự do không chung chủ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Ngô Thì Nhậm. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "3900000.00",
+        "area": 30.0,
+        "address": "Số 25 K40/25 đường Ngô Thì Nhậm, Quận Ngũ Hành Sơn, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": true,
+        "has_parking": false,
+        "status": "rented",
+        "created_at": "2026-06-02T12:44:49.234Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 57,
+    "fields": {
+        "owner": [
+            "nguyenjohn_9"
+        ],
+        "title": "Căn hộ Studio có ban công cực thoáng tại đường Núi Thành, an ninh cực tốt có camera 24/7",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Núi Thành. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "3900000.00",
+        "area": 15.0,
+        "address": "Số 196 K46/46 đường Núi Thành, Quận Ngũ Hành Sơn, TP. Đà Nẵng",
+        "has_wifi": true,
+        "has_ac": true,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:49.860Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 58,
+    "fields": {
+        "owner": [
+            "dangjane_14"
+        ],
+        "title": "Phòng trọ giá rẻ cho sinh viên tại đường Ngô Thì Nhậm, điện nước giá nhà nước",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Ngô Thì Nhậm. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "2000000.00",
+        "area": 23.0,
+        "address": "Số 134 K64/6 đường Ngô Thì Nhậm, Quận Liên Chiểu, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": true,
+        "has_parking": false,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:50.300Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 59,
+    "fields": {
+        "owner": [
+            "gvu_10"
+        ],
+        "title": "Phòng trọ ở kiệt rộng an ninh tại đường Lê Duẩn, giờ giấc tự do không chung chủ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Lê Duẩn. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "2000000.00",
+        "area": 15.0,
+        "address": "Số 142 K43/16 đường Lê Duẩn, Quận Sơn Trà, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": true,
+        "has_parking": false,
+        "status": "rented",
+        "created_at": "2026-06-02T12:44:50.603Z"
+    }
+},
+{
+    "model": "core.room",
+    "pk": 60,
+    "fields": {
+        "owner": [
+            "johnvu_17"
+        ],
+        "title": "Phòng trọ khép kín mới xây tại đường Trần Cao Vân, phòng rộng rãi thoáng mát sạch sẽ",
+        "description": "Phòng trọ sạch sẽ, kiệt ô tô vào được tại đường Trần Cao Vân. Gần chợ, khu an ninh, không lo ngập nước mùa mưa. Có sẵn điều hòa, nóng lạnh, giờ giấc tự do thoải mái.",
+        "price": "2300000.00",
+        "area": 17.0,
+        "address": "Số 131 K79/23 đường Trần Cao Vân, Quận Sơn Trà, TP. Đà Nẵng",
+        "has_wifi": false,
+        "has_ac": true,
+        "has_parking": true,
+        "status": "available",
+        "created_at": "2026-06-02T12:44:51.011Z"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 34,
+    "fields": {
+        "room": 41,
+        "image": "room_images/room_41_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 35,
+    "fields": {
+        "room": 42,
+        "image": "room_images/room_42_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 36,
+    "fields": {
+        "room": 43,
+        "image": "room_images/room_43_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 37,
+    "fields": {
+        "room": 44,
+        "image": "room_images/room_44_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 38,
+    "fields": {
+        "room": 47,
+        "image": "room_images/room_47_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 39,
+    "fields": {
+        "room": 48,
+        "image": "room_images/room_48_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 40,
+    "fields": {
+        "room": 49,
+        "image": "room_images/room_49_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 41,
+    "fields": {
+        "room": 52,
+        "image": "room_images/room_52_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 42,
+    "fields": {
+        "room": 53,
+        "image": "room_images/room_53_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 43,
+    "fields": {
+        "room": 55,
+        "image": "room_images/room_55_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 44,
+    "fields": {
+        "room": 56,
+        "image": "room_images/room_56_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 45,
+    "fields": {
+        "room": 57,
+        "image": "room_images/room_57_cover.jpg"
+    }
+},
+{
+    "model": "core.roomimage",
+    "pk": 46,
+    "fields": {
+        "room": 60,
+        "image": "room_images/room_60_cover.jpg"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 42,
+    "fields": {
+        "author": [
+            "nguyenjane_6"
+        ],
+        "title": "Tìm người ở ghép căn hộ mini sạch sẽ bạn cùng phòng - Khu vực Liên Chiểu",
+        "description": "Mình năm nhất ĐH Duy Tân, muốn tìm phòng hoặc bạn ở ghép khu vực Hải Châu hoặc Thanh Khê. Budget của mình tầm 1tr2 - 1tr5 quay đầu.",
+        "budget": "1100000.00",
+        "target_area": "Khu vực Liên Chiểu (Gần ĐH Bách Khoa, Sư Phạm)",
+        "pref_gender": "A",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.617Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 43,
+    "fields": {
+        "author": [
+            "john49_11"
+        ],
+        "title": "Cần tìm gấp Nữ - Khu vực Ngũ Hành Sơn",
+        "description": "Mình năm nhất ĐH Duy Tân, muốn tìm phòng hoặc bạn ở ghép khu vực Hải Châu hoặc Thanh Khê. Budget của mình tầm 1tr2 - 1tr5 quay đầu.",
+        "budget": "1400000.00",
+        "target_area": "Khu vực Ngũ Hành Sơn (Gần ĐH Kinh Tế, CĐ Việt Hàn)",
+        "pref_gender": "F",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.621Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 44,
+    "fields": {
+        "author": [
+            "john21_3"
+        ],
+        "title": "Muốn ở ghép share chi phí quanh bạn cùng phòng - Khu vực Thanh Khê",
+        "description": "Cần tìm người ở ghép gấp! Phòng rộng 30m2 ở kiệt đường Lê Duẩn, rất trung tâm. Giờ giấc tự do, chủ nhà thân thiện. Ưu tiên các bạn đã đi làm hoặc sinh viên năm cuối.",
+        "budget": "1000000.00",
+        "target_area": "Khu vực Thanh Khê (Gần CĐ Thương Mại, ĐH Thể Dục Thể Thao)",
+        "pref_gender": "A",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.626Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 45,
+    "fields": {
+        "author": [
+            "nguyenjane_6"
+        ],
+        "title": "Muốn ở ghép share chi phí quanh Nam - Khu vực Liên Chiểu",
+        "description": "Tìm 1 bạn nữ ở ghép khu vực gần ĐH Kinh Tế. Căn hộ mini giá 2tr5 share đôi. Yêu cầu gọn gàng, sòng phẳng tiền bạc, ít dẫn bạn bè về phòng.",
+        "budget": "1100000.00",
+        "target_area": "Khu vực Liên Chiểu (Gần ĐH Bách Khoa, Sư Phạm)",
+        "pref_gender": "M",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.630Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 46,
+    "fields": {
+        "author": [
+            "john49_11"
+        ],
+        "title": "Muốn ở ghép share chi phí quanh bạn cùng phòng - Khu vực Thanh Khê",
+        "description": "Mình học Bách Khoa năm 3, cần tìm 1 bạn nam ở ghép khu vực Liên Chiểu. Phòng đã có sẵn bếp và tủ lạnh, chỉ cần vào ở. Tính mình thoải mái, sạch sẽ.",
+        "budget": "2200000.00",
+        "target_area": "Khu vực Thanh Khê (Gần CĐ Thương Mại, ĐH Thể Dục Thể Thao)",
+        "pref_gender": "A",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.635Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 47,
+    "fields": {
+        "author": [
+            "qbui_8"
+        ],
+        "title": "Muốn ở ghép share chi phí quanh Nữ - Khu vực Cầu Rồng / Sơn Trà",
+        "description": "Mình năm nhất ĐH Duy Tân, muốn tìm phòng hoặc bạn ở ghép khu vực Hải Châu hoặc Thanh Khê. Budget của mình tầm 1tr2 - 1tr5 quay đầu.",
+        "budget": "2400000.00",
+        "target_area": "Khu vực Cầu Rồng / Sơn Trà (Thuận tiện đi làm)",
+        "pref_gender": "F",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.640Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 48,
+    "fields": {
+        "author": [
+            "hoangjohn_12"
+        ],
+        "title": "Tìm bạn share phòng trọ thiện chí Nữ - Khu vực Hải Châu",
+        "description": "Mình đang tìm một phòng trọ để ghép quanh khu vực Nam Kỳ Khởi Nghĩa. Mình đi thực tập cả ngày tối mới về nên chỉ cần chỗ ngủ sạch sẽ, có điều hòa.",
+        "budget": "1000000.00",
+        "target_area": "Khu vực Hải Châu (Gần ĐH Duy Tân, Kiến Trúc, Đông Á)",
+        "pref_gender": "F",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.644Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 49,
+    "fields": {
+        "author": [
+            "hoangjohn_12"
+        ],
+        "title": "Tìm bạn cùng phòng sòng phẳng bạn cùng phòng - Làng Đại Học Đà Nẵng",
+        "description": "Cần tìm người ở ghép gấp! Phòng rộng 30m2 ở kiệt đường Lê Duẩn, rất trung tâm. Giờ giấc tự do, chủ nhà thân thiện. Ưu tiên các bạn đã đi làm hoặc sinh viên năm cuối.",
+        "budget": "2200000.00",
+        "target_area": "Làng Đại Học Đà Nẵng (Khu vực Hòa Quý)",
+        "pref_gender": "A",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.648Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 50,
+    "fields": {
+        "author": [
+            "lejohn_15"
+        ],
+        "title": "Muốn ở ghép share chi phí quanh Nữ - Khu vực Thanh Khê",
+        "description": "Cần tìm người ở ghép gấp! Phòng rộng 30m2 ở kiệt đường Lê Duẩn, rất trung tâm. Giờ giấc tự do, chủ nhà thân thiện. Ưu tiên các bạn đã đi làm hoặc sinh viên năm cuối.",
+        "budget": "2200000.00",
+        "target_area": "Khu vực Thanh Khê (Gần CĐ Thương Mại, ĐH Thể Dục Thể Thao)",
+        "pref_gender": "F",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.652Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 51,
+    "fields": {
+        "author": [
+            "nguyenjane_6"
+        ],
+        "title": "Tìm bạn cùng phòng sòng phẳng Nam - Khu vực Hải Châu",
+        "description": "Mình học Bách Khoa năm 3, cần tìm 1 bạn nam ở ghép khu vực Liên Chiểu. Phòng đã có sẵn bếp và tủ lạnh, chỉ cần vào ở. Tính mình thoải mái, sạch sẽ.",
+        "budget": "1300000.00",
+        "target_area": "Khu vực Hải Châu (Gần ĐH Duy Tân, Kiến Trúc, Đông Á)",
+        "pref_gender": "M",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.655Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 52,
+    "fields": {
+        "author": [
+            "qbui_8"
+        ],
+        "title": "Cần tìm gấp bạn cùng phòng - Khu vực Hải Châu",
+        "description": "Cần tìm người ở ghép gấp! Phòng rộng 30m2 ở kiệt đường Lê Duẩn, rất trung tâm. Giờ giấc tự do, chủ nhà thân thiện. Ưu tiên các bạn đã đi làm hoặc sinh viên năm cuối.",
+        "budget": "2500000.00",
+        "target_area": "Khu vực Hải Châu (Gần ĐH Duy Tân, Kiến Trúc, Đông Á)",
+        "pref_gender": "A",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.658Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 53,
+    "fields": {
+        "author": [
+            "lejohn_13"
+        ],
+        "title": "Tìm người ở ghép căn hộ mini sạch sẽ Nam - Khu vực Liên Chiểu",
+        "description": "Mình năm nhất ĐH Duy Tân, muốn tìm phòng hoặc bạn ở ghép khu vực Hải Châu hoặc Thanh Khê. Budget của mình tầm 1tr2 - 1tr5 quay đầu.",
+        "budget": "2400000.00",
+        "target_area": "Khu vực Liên Chiểu (Gần ĐH Bách Khoa, Sư Phạm)",
+        "pref_gender": "M",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.660Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 54,
+    "fields": {
+        "author": [
+            "nguyenjohn_2"
+        ],
+        "title": "Tìm người ở ghép căn hộ mini sạch sẽ Nữ - Khu vực Ngũ Hành Sơn",
+        "description": "Mình đang tìm một phòng trọ để ghép quanh khu vực Nam Kỳ Khởi Nghĩa. Mình đi thực tập cả ngày tối mới về nên chỉ cần chỗ ngủ sạch sẽ, có điều hòa.",
+        "budget": "1800000.00",
+        "target_area": "Khu vực Ngũ Hành Sơn (Gần ĐH Kinh Tế, CĐ Việt Hàn)",
+        "pref_gender": "F",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.663Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 55,
+    "fields": {
+        "author": [
+            "janepham_5"
+        ],
+        "title": "Cần tìm gấp bạn cùng phòng - Làng Đại Học Đà Nẵng",
+        "description": "Cần tìm người ở ghép gấp! Phòng rộng 30m2 ở kiệt đường Lê Duẩn, rất trung tâm. Giờ giấc tự do, chủ nhà thân thiện. Ưu tiên các bạn đã đi làm hoặc sinh viên năm cuối.",
+        "budget": "1900000.00",
+        "target_area": "Làng Đại Học Đà Nẵng (Khu vực Hòa Quý)",
+        "pref_gender": "A",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.666Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 56,
+    "fields": {
+        "author": [
+            "nguyenjohn_2"
+        ],
+        "title": "Tìm người ở ghép căn hộ mini sạch sẽ Nữ - Khu vực Ngũ Hành Sơn",
+        "description": "Mình học Bách Khoa năm 3, cần tìm 1 bạn nam ở ghép khu vực Liên Chiểu. Phòng đã có sẵn bếp và tủ lạnh, chỉ cần vào ở. Tính mình thoải mái, sạch sẽ.",
+        "budget": "1100000.00",
+        "target_area": "Khu vực Ngũ Hành Sơn (Gần ĐH Kinh Tế, CĐ Việt Hàn)",
+        "pref_gender": "F",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.669Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 57,
+    "fields": {
+        "author": [
+            "hoangjohn_12"
+        ],
+        "title": "Muốn ở ghép share chi phí quanh Nam - Khu vực Thanh Khê",
+        "description": "Cần tìm người ở ghép gấp! Phòng rộng 30m2 ở kiệt đường Lê Duẩn, rất trung tâm. Giờ giấc tự do, chủ nhà thân thiện. Ưu tiên các bạn đã đi làm hoặc sinh viên năm cuối.",
+        "budget": "1600000.00",
+        "target_area": "Khu vực Thanh Khê (Gần CĐ Thương Mại, ĐH Thể Dục Thể Thao)",
+        "pref_gender": "M",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.673Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 58,
+    "fields": {
+        "author": [
+            "hoangjohn_12"
+        ],
+        "title": "Cần tìm gấp Nữ - Khu vực Thanh Khê",
+        "description": "Mình năm nhất ĐH Duy Tân, muốn tìm phòng hoặc bạn ở ghép khu vực Hải Châu hoặc Thanh Khê. Budget của mình tầm 1tr2 - 1tr5 quay đầu.",
+        "budget": "2200000.00",
+        "target_area": "Khu vực Thanh Khê (Gần CĐ Thương Mại, ĐH Thể Dục Thể Thao)",
+        "pref_gender": "F",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.676Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 59,
+    "fields": {
+        "author": [
+            "johnbui_0"
+        ],
+        "title": "Tìm bạn cùng phòng sòng phẳng Nữ - Làng Đại Học Đà Nẵng",
+        "description": "Cần tìm người ở ghép gấp! Phòng rộng 30m2 ở kiệt đường Lê Duẩn, rất trung tâm. Giờ giấc tự do, chủ nhà thân thiện. Ưu tiên các bạn đã đi làm hoặc sinh viên năm cuối.",
+        "budget": "1000000.00",
+        "target_area": "Làng Đại Học Đà Nẵng (Khu vực Hòa Quý)",
+        "pref_gender": "F",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.680Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 60,
+    "fields": {
+        "author": [
+            "hoangjohn_12"
+        ],
+        "title": "Cần tìm gấp Nữ - Khu vực Liên Chiểu",
+        "description": "Mình đang tìm một phòng trọ để ghép quanh khu vực Nam Kỳ Khởi Nghĩa. Mình đi thực tập cả ngày tối mới về nên chỉ cần chỗ ngủ sạch sẽ, có điều hòa.",
+        "budget": "1200000.00",
+        "target_area": "Khu vực Liên Chiểu (Gần ĐH Bách Khoa, Sư Phạm)",
+        "pref_gender": "F",
+        "pref_smoking": true,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.684Z"
+    }
+},
+{
+    "model": "core.roommatepost",
+    "pk": 61,
+    "fields": {
+        "author": [
+            "qle_4"
+        ],
+        "title": "Tìm bạn share phòng trọ thiện chí Nữ - Khu vực Cầu Rồng / Sơn Trà",
+        "description": "Mình đang tìm một phòng trọ để ghép quanh khu vực Nam Kỳ Khởi Nghĩa. Mình đi thực tập cả ngày tối mới về nên chỉ cần chỗ ngủ sạch sẽ, có điều hòa.",
+        "budget": "1300000.00",
+        "target_area": "Khu vực Cầu Rồng / Sơn Trà (Thuận tiện đi làm)",
+        "pref_gender": "F",
+        "pref_smoking": false,
+        "is_active": true,
+        "created_at": "2026-06-02T12:45:01.690Z"
+    }
+}
+]
