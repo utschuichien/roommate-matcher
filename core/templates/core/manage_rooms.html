@@ -1,0 +1,179 @@
+{% extends 'core/base.html' %}
+{% block title %}Quản lý phòng trọ — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-2" style="color: rgba(255,255,255,0.3);">
+                <i class="bi bi-building" style="color: oklch(78% 0.22 58);"></i> Chủ trọ
+            </div>
+            <h1 class="text-3xl font-bold text-white tracking-tight">Quản lý phòng trọ</h1>
+            <p class="text-sm mt-1" style="color: rgba(255,255,255,0.4);">
+                Danh sách các phòng bạn đã đăng —
+                <span class="font-semibold text-white">{{ rooms|length }}</span> phòng
+            </p>
+        </div>
+        <a href="{% url 'core:create_room' %}"
+           class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all btn-glow w-full sm:w-auto justify-center"
+           style="background: linear-gradient(135deg, oklch(76% 0.22 58), oklch(72% 0.22 45));">
+            <i class="bi bi-plus-circle"></i> Đăng phòng mới
+        </a>
+    </div>
+
+    <!-- Table card -->
+    <div class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+        {% if rooms %}
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="text-xs uppercase tracking-wider" style="background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.35);">
+                        <th class="text-left px-5 py-3 font-semibold w-8">#</th>
+                        <th class="text-left px-4 py-3 font-semibold">Phòng trọ</th>
+                        <th class="text-left px-4 py-3 font-semibold hidden md:table-cell">Giá thuê</th>
+                        <th class="text-left px-4 py-3 font-semibold hidden sm:table-cell">Trạng thái</th>
+                        <th class="text-right px-5 py-3 font-semibold">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for room in rooms %}
+                    <tr class="transition-colors group" style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                        <td class="px-5 py-4 text-sm font-medium" style="color: rgba(255,255,255,0.2);">
+                            {{ forloop.counter }}
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 rounded-xl overflow-hidden shrink-0"
+                                     style="background: rgba(255,255,255,0.05);">
+                                    {% if room.images.first %}
+                                    <img src="{{ room.images.first.image.url }}" alt="{{ room.title }}"
+                                         class="w-full h-full object-cover img-zoom" />
+                                    {% else %}
+                                    <div class="w-full h-full flex items-center justify-center"
+                                         style="color: rgba(255,255,255,0.15);">
+                                        <i class="bi bi-image text-xl"></i>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-sm text-white truncate max-w-xs">{{ room.title }}</p>
+                                    <p class="text-xs mt-0.5 flex items-center gap-1 truncate max-w-xs"
+                                       style="color: rgba(255,255,255,0.35);">
+                                        <i class="bi bi-geo-alt shrink-0"></i> {{ room.address|truncatechars:45 }}
+                                    </p>
+                                    <p class="text-xs font-bold mt-0.5 md:hidden" style="color: oklch(70% 0.25 27);">
+                                        {{ room.price|floatformat:0 }} đ/tháng
+                                    </p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 hidden md:table-cell">
+                            <span class="text-sm font-bold" style="color: oklch(70% 0.25 27);">
+                                {{ room.price|floatformat:0 }} đ
+                            </span>
+                            <span class="text-xs" style="color: rgba(255,255,255,0.25);">/tháng</span>
+                        </td>
+                        <td class="px-4 py-4 hidden sm:table-cell">
+                            {% if room.status == 'available' %}
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold"
+                                 style="background: rgba(100,164,62,0.12); color: oklch(72% 0.22 145); border: 1px solid rgba(100,164,62,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(64% 0.22 145);"></span> Còn trống
+                            </div>
+                            {% elif room.status == 'rented' %}
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold"
+                                 style="background: rgba(220,50,50,0.12); color: oklch(70% 0.25 27); border: 1px solid rgba(220,50,50,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(64% 0.25 27);"></span> Đã thuê
+                            </div>
+                            {% else %}
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold"
+                                 style="background: rgba(200,150,0,0.12); color: oklch(78% 0.22 58); border: 1px solid rgba(200,150,0,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(76% 0.22 58);"></span> Chờ duyệt
+                            </div>
+                            {% endif %}
+                        </td>
+                        <td class="px-5 py-4 text-right">
+                            <div class="flex items-center justify-end gap-1.5">
+                                <a href="{% url 'core:room_detail' room.id %}"
+                                   class="tooltip tooltip-left w-8 h-8 flex items-center justify-center rounded-xl transition-colors"
+                                   data-tip="Xem chi tiết"
+                                   style="color: rgba(255,255,255,0.4);"
+                                   onmouseover="this.style.color='oklch(70% 0.18 225)'; this.style.background='rgba(56,189,248,0.1)'"
+                                   onmouseout="this.style.color='rgba(255,255,255,0.4)'; this.style.background='transparent'">
+                                    <i class="bi bi-eye-fill text-sm"></i>
+                                </a>
+                                <a href="{% url 'core:edit_room' room.id %}"
+                                   class="tooltip tooltip-left w-8 h-8 flex items-center justify-center rounded-xl transition-colors"
+                                   data-tip="Sửa phòng"
+                                   style="color: rgba(255,255,255,0.4);"
+                                   onmouseover="this.style.color='oklch(68% 0.22 285)'; this.style.background='rgba(124,58,237,0.1)'"
+                                   onmouseout="this.style.color='rgba(255,255,255,0.4)'; this.style.background='transparent'">
+                                    <i class="bi bi-pencil-fill text-sm"></i>
+                                </a>
+                                <form method="POST" action="{% url 'core:toggle_room_status' room.id %}" class="inline">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="tooltip tooltip-left w-8 h-8 flex items-center justify-center rounded-xl transition-colors"
+                                            data-tip="Đổi trạng thái"
+                                            style="color: rgba(255,255,255,0.4);"
+                                            onmouseover="this.style.color='oklch(68% 0.22 220)'; this.style.background='rgba(56,189,248,0.1)'"
+                                            onmouseout="this.style.color='rgba(255,255,255,0.4)'; this.style.background='transparent'">
+                                        <i class="bi bi-arrow-repeat text-sm"></i>
+                                    </button>
+                                </form>
+                                <form method="POST" action="{% url 'core:delete_room' room.id %}" class="inline"
+                                      onsubmit="return confirm('Bạn có chắc chắn muốn xóa phòng «{{ room.title }}» không?');">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="tooltip tooltip-left w-8 h-8 flex items-center justify-center rounded-xl transition-colors"
+                                            data-tip="Xóa phòng"
+                                            style="color: rgba(255,255,255,0.4);"
+                                            onmouseover="this.style.color='oklch(70% 0.25 27)'; this.style.background='rgba(220,50,50,0.1)'"
+                                            onmouseout="this.style.color='rgba(255,255,255,0.4)'; this.style.background='transparent'">
+                                        <i class="bi bi-trash-fill text-sm"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Summary bar -->
+        <div class="flex flex-wrap gap-4 px-5 py-3.5" style="border-top: 1px solid rgba(255,255,255,0.05);">
+            <div class="flex items-center gap-1.5 text-xs" style="color: rgba(255,255,255,0.35);">
+                <span class="w-2 h-2 rounded-full" style="background: oklch(70% 0.22 145);"></span>
+                {{ rooms|length }} phòng tổng cộng
+            </div>
+            <div class="text-xs" style="color: rgba(255,255,255,0.15);">·</div>
+            <div class="flex items-center gap-1.5 text-xs" style="color: rgba(255,255,255,0.3);">
+                <i class="bi bi-info-circle"></i> Nhấn
+                <i class="bi bi-arrow-repeat mx-0.5" style="color: rgba(255,255,255,0.4);"></i>
+                để đổi trạng thái phòng
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Empty state -->
+        <div class="py-20 flex flex-col items-center gap-5 text-center px-6">
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl"
+                 style="background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.15);">
+                <i class="bi bi-building-slash"></i>
+            </div>
+            <div>
+                <p class="font-semibold" style="color: rgba(255,255,255,0.4);">Bạn chưa đăng phòng trọ nào</p>
+                <p class="text-sm mt-1" style="color: rgba(255,255,255,0.25);">Hãy đăng phòng đầu tiên để bắt đầu cho thuê</p>
+            </div>
+            <a href="{% url 'core:create_room' %}"
+               class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all btn-glow"
+               style="background: linear-gradient(135deg, oklch(76% 0.22 58), oklch(72% 0.22 45));">
+                <i class="bi bi-plus-circle"></i> Đăng phòng ngay
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

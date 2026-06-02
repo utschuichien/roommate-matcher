@@ -1,0 +1,123 @@
+{% extends 'core/base.html' %}
+{% block title %}Đăng ký tài khoản — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center py-8">
+    <div class="w-full max-w-4xl">
+        <div class="rounded-3xl overflow-hidden flex flex-col lg:flex-row"
+             style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+
+            <!-- Left: Branding panel -->
+            <div class="lg:w-2/5 p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden"
+                 style="background: linear-gradient(145deg, oklch(18% 0.05 310) 0%, oklch(16% 0.04 285) 100%);">
+                <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full opacity-25 pointer-events-none"
+                     style="background: radial-gradient(circle, oklch(58% 0.22 310), transparent); filter: blur(40px);"></div>
+                <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full opacity-20 pointer-events-none"
+                     style="background: radial-gradient(circle, oklch(62% 0.26 285), transparent); filter: blur(35px);"></div>
+
+                <div class="relative">
+                    <div class="flex items-center gap-2.5 mb-10">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center"
+                             style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                            <i class="bi bi-house-heart-fill text-white"></i>
+                        </div>
+                        <span class="font-bold text-base gradient-text-primary">RoommateMatcher</span>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-white leading-snug mb-3">
+                        Tham gia cộng<br />đồng ngay! 🚀
+                    </h2>
+                    <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.45);">
+                        Hàng nghìn người đang tìm kiếm phòng trọ và bạn ở ghép mỗi ngày.
+                    </p>
+
+                    <div class="mt-8 flex flex-col gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
+                                 style="background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.3);">
+                                <i class="bi bi-shield-check text-xs" style="color: oklch(75% 0.22 285);"></i>
+                            </div>
+                            <span class="text-xs" style="color: rgba(255,255,255,0.5);">Tài khoản an toàn & bảo mật</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
+                                 style="background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.3);">
+                                <i class="bi bi-bell text-xs" style="color: oklch(75% 0.22 285);"></i>
+                            </div>
+                            <span class="text-xs" style="color: rgba(255,255,255,0.5);">Nhận thông báo lịch hẹn xem phòng</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
+                                 style="background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.3);">
+                                <i class="bi bi-heart text-xs" style="color: oklch(75% 0.22 285);"></i>
+                            </div>
+                            <span class="text-xs" style="color: rgba(255,255,255,0.5);">Lưu phòng yêu thích dễ dàng</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-xs relative" style="color: rgba(255,255,255,0.25);">© 2026 RoommateMatcher</p>
+            </div>
+
+            <!-- Right: Register form -->
+            <div class="flex-1 p-8 lg:p-10">
+                <div class="max-w-sm mx-auto w-full">
+                    <h1 class="text-2xl font-bold text-white mb-1">Tạo tài khoản</h1>
+                    <p class="text-sm mb-6" style="color: rgba(255,255,255,0.4);">Điền đầy đủ thông tin bên dưới</p>
+
+                    <form method="POST" class="flex flex-col gap-4">
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-sm font-semibold text-white/80" for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}
+                                <span class="ml-0.5" style="color: oklch(70% 0.25 27);">*</span>
+                                {% endif %}
+                            </label>
+                            {{ field }}
+                            {% if field.errors %}
+                            <span class="text-xs flex items-center gap-1" style="color: oklch(70% 0.25 27);">
+                                <i class="bi bi-exclamation-circle shrink-0"></i> {{ field.errors.0 }}
+                            </span>
+                            {% endif %}
+                            {% if field.help_text %}
+                            <span class="text-xs flex items-start gap-1" style="color: rgba(255,255,255,0.3);">
+                                <i class="bi bi-info-circle shrink-0 mt-0.5"></i> {{ field.help_text }}
+                            </span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+
+                        <button type="submit"
+                                class="w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 mt-2 btn-glow transition-all"
+                                style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                            <i class="bi bi-person-plus-fill"></i> Đăng ký
+                        </button>
+                    </form>
+
+                    <div class="flex items-center gap-3 my-5">
+                        <div class="flex-1 h-px" style="background: rgba(255,255,255,0.07);"></div>
+                        <span class="text-xs" style="color: rgba(255,255,255,0.3);">hoặc</span>
+                        <div class="flex-1 h-px" style="background: rgba(255,255,255,0.07);"></div>
+                    </div>
+
+                    <p class="text-center text-sm" style="color: rgba(255,255,255,0.4);">
+                        Đã có tài khoản?
+                        <a href="{% url 'core:login' %}" class="font-semibold hover:underline ml-1" style="color: oklch(70% 0.26 285);">
+                            Đăng nhập
+                        </a>
+                    </p>
+
+                    <div class="mt-6 text-center">
+                        <a href="{% url 'core:home' %}" class="text-xs inline-flex items-center gap-1 hover:text-white transition-colors" style="color: rgba(255,255,255,0.25);">
+                            <i class="bi bi-arrow-left text-xs"></i> Về trang chủ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

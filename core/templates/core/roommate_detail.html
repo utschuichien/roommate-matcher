@@ -1,0 +1,236 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+{% block title %}{{ post.title }} — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-sm mb-6" style="color: rgba(255,255,255,0.3);">
+        <a href="{% url 'core:home' %}" class="hover:text-white transition-colors flex items-center gap-1">
+            <i class="bi bi-house text-xs"></i> Trang chủ
+        </a>
+        <i class="bi bi-chevron-right text-xs"></i>
+        <a href="{% url 'core:roommate_list' %}" class="hover:text-white transition-colors">Tìm bạn ở ghép</a>
+        <i class="bi bi-chevron-right text-xs"></i>
+        <span class="truncate max-w-xs" style="color: rgba(255,255,255,0.55);">{{ post.title }}</span>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+
+        <!-- Header -->
+        <div class="h-1" style="background: linear-gradient(90deg, oklch(62% 0.26 285), oklch(58% 0.22 310));"></div>
+
+        <div class="p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row gap-4 items-start justify-between pb-6" style="border-bottom: 1px solid rgba(255,255,255,0.07);">
+                <div class="flex gap-3.5 items-center">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-xl font-bold text-white shrink-0"
+                         style="background: linear-gradient(135deg, oklch(58% 0.22 310), oklch(58% 0.22 285));">
+                        {{ post.author.username|make_list|first|upper }}
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">{{ post.title }}</h1>
+                        <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs" style="color: rgba(255,255,255,0.4);">
+                            <span class="flex items-center gap-1">
+                                <i class="bi bi-person-circle"></i>
+                                <span class="font-semibold" style="color: rgba(255,255,255,0.6);">{{ post.author.username }}</span>
+                            </span>
+                            <span style="color: rgba(255,255,255,0.2);">·</span>
+                            <span class="flex items-center gap-1">
+                                <i class="bi bi-clock"></i> {{ post.created_at|date:"d/m/Y" }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold shrink-0"
+                     style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 310); border: 1px solid rgba(124,58,237,0.2);">
+                    <span class="w-1.5 h-1.5 rounded-full pulse-dot" style="background: oklch(68% 0.22 310);"></span>
+                    Đang tìm người
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6">
+                <!-- Left: description + criteria -->
+                <div class="md:col-span-2 flex flex-col gap-6">
+                    <!-- Description -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs"
+                                 style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285);">
+                                <i class="bi bi-card-text"></i>
+                            </div>
+                            <h2 class="font-bold text-white">Lời giới thiệu / Yêu cầu</h2>
+                        </div>
+                        <p class="leading-relaxed whitespace-pre-line text-sm" style="color: rgba(255,255,255,0.6);">{{ post.description }}</p>
+                    </div>
+
+                    <!-- Criteria -->
+                    <div>
+                        <div class="flex items-center gap-2 mb-3">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs"
+                                 style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285);">
+                                <i class="bi bi-list-check"></i>
+                            </div>
+                            <h2 class="font-bold text-white">Tiêu chí tìm kiếm</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);">
+                                <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0"
+                                     style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285);">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-medium" style="color: rgba(255,255,255,0.35);">Khu vực</p>
+                                    <p class="text-sm font-semibold text-white">{{ post.target_area }}</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);">
+                                <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0"
+                                     style="background: rgba(220,50,50,0.12); color: oklch(70% 0.25 27);">
+                                    <i class="bi bi-wallet2"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-medium" style="color: rgba(255,255,255,0.35);">Ngân sách</p>
+                                    <p class="text-sm font-bold" style="color: oklch(70% 0.25 27);">{{ post.budget|intcomma }} VNĐ/th</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);">
+                                <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0"
+                                     style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 310);">
+                                    <i class="bi bi-gender-ambiguous"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-medium" style="color: rgba(255,255,255,0.35);">Ưu tiên giới tính</p>
+                                    <p class="text-sm font-semibold text-white">
+                                        {% if post.pref_gender == 'M' %}Nam{% elif post.pref_gender == 'F' %}Nữ{% else %}Không quan trọng{% endif %}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2.5 p-3 rounded-xl" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);">
+                                <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0"
+                                     style="background: {% if post.pref_smoking %}rgba(200,150,0,0.12){% else %}rgba(100,164,62,0.12){% endif %}; color: {% if post.pref_smoking %}oklch(78% 0.22 58){% else %}oklch(70% 0.22 145){% endif %};">
+                                    <i class="bi bi-wind"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-medium" style="color: rgba(255,255,255,0.35);">Hút thuốc</p>
+                                    <p class="text-sm font-semibold" style="color: {% if post.pref_smoking %}oklch(78% 0.22 58){% else %}oklch(70% 0.22 145){% endif %};">
+                                        {{ post.pref_smoking|yesno:"Có chấp nhận,Không chấp nhận" }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: contact sidebar -->
+                <div class="md:col-span-1 flex flex-col gap-5">
+                    {% if score is not None %}
+                    <!-- Compatibility Score Card -->
+                    <div class="rounded-2xl p-5 flex flex-col gap-3 relative overflow-hidden shadow-lg border"
+                         style="background: linear-gradient(135deg, oklch(22% 0.05 285), oklch(20% 0.04 310)); border-color: oklch(62% 0.26 285);">
+                        <!-- Decor element -->
+                        <i class="bi bi-stars absolute -top-4 -right-2 text-6xl opacity-10" style="color: oklch(80% 0.22 85);"></i>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shadow-inner border border-white/10"
+                                 style="background: rgba(255,255,255,0.1); color: oklch(80% 0.22 85);">
+                                <i class="bi bi-puzzle-fill"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-widest text-white/60 mb-0.5">Độ tương thích</p>
+                                <p class="text-xl font-bold bg-clip-text text-transparent" style="background-image: linear-gradient(to right, oklch(85% 0.15 85), oklch(75% 0.2 50));">
+                                    {{ score }}% phù hợp
+                                </p>
+                            </div>
+                        </div>
+                        <p class="text-xs mt-1" style="color: rgba(255,255,255,0.5);">
+                            Dựa trên bài trắc nghiệm lối sống của bạn và <span class="font-bold text-white">{{ post.author.username }}</span>.
+                        </p>
+                    </div>
+                    {% elif request.user.is_authenticated and not request.user.quiz %}
+                    <!-- Prompt to take quiz -->
+                    <div class="rounded-2xl p-4 flex flex-col gap-2 border"
+                         style="background: rgba(220,100,0,0.08); border-color: rgba(220,100,0,0.2);">
+                        <p class="text-sm font-bold text-white flex items-center gap-2">
+                            <i class="bi bi-magic" style="color: oklch(75% 0.22 50);"></i> Xem mức độ phù hợp
+                        </p>
+                        <p class="text-xs" style="color: rgba(255,255,255,0.6);">
+                            Làm bài trắc nghiệm để biết bạn và {{ post.author.username }} có hợp nhau không!
+                        </p>
+                        <a href="{% url 'core:update_quiz' %}" class="w-full text-center py-2 rounded-xl text-xs font-semibold mt-1 transition-all hover:bg-white/5"
+                           style="border: 1px solid rgba(220,100,0,0.3); color: oklch(75% 0.22 50);">
+                            Làm trắc nghiệm
+                        </a>
+                    </div>
+                    {% endif %}
+
+                    <div class="rounded-2xl p-5 flex flex-col gap-4 md:sticky md:top-20"
+                         style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+
+                        <div class="flex items-center gap-2 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.07);">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs"
+                                 style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285);">
+                                <i class="bi bi-telephone-fill"></i>
+                            </div>
+                            <h2 class="font-bold text-white text-sm">Thông tin liên hệ</h2>
+                        </div>
+
+                        {% if request.user.is_authenticated %}
+                            {% if post.author.phone_number %}
+                            <div class="p-3.5 rounded-xl text-center" style="background: rgba(124,58,237,0.08); border: 1px solid rgba(124,58,237,0.2);">
+                                <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color: rgba(255,255,255,0.35);">Số điện thoại</p>
+                                <p class="text-lg font-bold" style="color: oklch(70% 0.26 285);">{{ post.author.phone_number }}</p>
+                            </div>
+                            <a href="tel:{{ post.author.phone_number }}"
+                               class="w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all btn-glow"
+                               style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                                <i class="bi bi-telephone-outbound-fill"></i> Gọi ngay
+                            </a>
+                            {% else %}
+                            <div class="flex items-start gap-2 p-3 rounded-xl text-xs"
+                                 style="background: rgba(200,150,0,0.08); border: 1px solid rgba(200,150,0,0.2); color: oklch(78% 0.22 58);">
+                                <i class="bi bi-exclamation-triangle shrink-0 mt-0.5"></i>
+                                <span>Người dùng này chưa cập nhật số điện thoại.</span>
+                            </div>
+                            {% endif %}
+                        {% else %}
+                        <div class="flex flex-col gap-3 text-center">
+                            <div class="w-10 h-10 rounded-xl mx-auto flex items-center justify-center text-xl"
+                                 style="background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.2);">
+                                <i class="bi bi-lock"></i>
+                            </div>
+                            <p class="text-xs leading-relaxed" style="color: rgba(255,255,255,0.4);">
+                                Đăng nhập để xem số điện thoại và liên hệ.
+                            </p>
+                            <a href="{% url 'core:login' %}"
+                               class="w-full py-2.5 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all btn-glow"
+                               style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                                <i class="bi bi-box-arrow-in-right"></i> Đăng nhập ngay
+                            </a>
+                        </div>
+                        {% endif %}
+
+                        <div class="flex items-start gap-2 p-3 rounded-xl text-xs"
+                             style="background: rgba(124,58,237,0.06); border: 1px solid rgba(124,58,237,0.15); color: rgba(255,255,255,0.45);">
+                            <i class="bi bi-shield-check shrink-0 mt-0.5" style="color: oklch(68% 0.22 285);"></i>
+                            <span>Hãy gặp mặt và trao đổi trực tiếp trước khi quyết định.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 flex justify-center">
+        <a href="{% url 'core:roommate_list' %}"
+           class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm transition-colors hover:text-white"
+           style="color: rgba(255,255,255,0.35);">
+            <i class="bi bi-arrow-left text-xs"></i> Quay lại danh sách
+        </a>
+    </div>
+</div>
+{% endblock %}

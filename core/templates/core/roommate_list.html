@@ -1,0 +1,251 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+{% block title %}Tìm bạn ở ghép — RoommateMatcher{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO SECTION ──────────────────────────────────────────────── -->
+<div class="hero-gradient rounded-3xl overflow-hidden mb-8 relative stripe-overlay shadow-2xl">
+    <!-- Floating decorative orbs -->
+    <div class="absolute top-0 right-0 w-64 h-64 rounded-full opacity-30 pointer-events-none"
+         style="background: radial-gradient(circle, oklch(58% 0.22 310), transparent); filter: blur(50px);"></div>
+    <div class="absolute -bottom-10 left-10 w-48 h-48 rounded-full opacity-20 pointer-events-none"
+         style="background: radial-gradient(circle, oklch(62% 0.26 285), transparent); filter: blur(40px);"></div>
+
+    <div class="relative px-6 py-12 sm:px-12 sm:py-16 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="flex-1 text-center md:text-left fade-up">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border mb-4"
+                 style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);">
+                <i class="bi bi-people-fill" style="color: oklch(68% 0.22 310);"></i>
+                Cộng đồng Roommate
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-white mb-4">
+                Tìm người bạn <span class="gradient-text" style="background-image: linear-gradient(135deg, oklch(75% 0.2 310), oklch(70% 0.25 285));">đồng hành</span>
+                <br class="hidden sm:block" />tuyệt vời nhất
+            </h1>
+            <p class="text-sm sm:text-base max-w-lg mx-auto md:mx-0" style="color: rgba(255,255,255,0.6);">
+                Hơn <span class="font-bold text-white">{{ posts.paginator.count }}</span> tin đăng đang tìm người ở ghép. Đăng tin của bạn ngay để chia sẻ chi phí và không gian sống.
+            </p>
+            
+            <div class="mt-6 flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
+                {% if request.user.is_authenticated %}
+                <a href="{% url 'core:create_roommate_post' %}"
+                   class="px-6 py-3 rounded-xl text-sm font-bold text-white flex items-center gap-2 transition-all btn-glow shadow-lg"
+                   style="background: linear-gradient(135deg, oklch(58% 0.22 310), oklch(58% 0.22 285));">
+                    <i class="bi bi-pencil-square"></i> Đăng tin tìm ghép
+                </a>
+                {% else %}
+                <a href="{% url 'core:login' %}"
+                   class="px-6 py-3 rounded-xl text-sm font-bold text-white flex items-center gap-2 transition-all btn-glow shadow-lg"
+                   style="background: linear-gradient(135deg, oklch(58% 0.22 310), oklch(58% 0.22 285));">
+                    <i class="bi bi-box-arrow-in-right"></i> Đăng nhập để đăng tin
+                </a>
+                {% endif %}
+                
+                {% if request.user.is_authenticated and not has_quiz %}
+                <a href="{% url 'core:update_quiz' %}"
+                   class="px-6 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 border transition-all hover:bg-white/5 bg-black/20 backdrop-blur-md"
+                   style="border-color: rgba(255,255,255,0.15); color: white;">
+                    <i class="bi bi-magic" style="color: oklch(75% 0.22 50);"></i> Đo độ tương thích
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Decorative graphic right side -->
+        <div class="hidden md:block relative w-64 h-64 shrink-0 fade-up fade-up-delay-1">
+            <div class="absolute inset-0 rounded-full border border-dashed border-white/20 animate-[spin_60s_linear_infinite]"></div>
+            <div class="absolute inset-4 rounded-full border border-white/10 animate-[spin_40s_linear_infinite_reverse]"></div>
+            
+            <!-- Avatar bubbles -->
+            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-xl shadow-lg" style="color: oklch(75% 0.2 310);">
+                <i class="bi bi-person-heart"></i>
+            </div>
+            <div class="absolute bottom-10 left-4 w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-lg shadow-lg" style="color: oklch(70% 0.25 285);">
+                <i class="bi bi-person-lines-fill"></i>
+            </div>
+            <div class="absolute bottom-14 right-0 w-16 h-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-2xl shadow-lg" style="color: oklch(75% 0.22 50);">
+                <i class="bi bi-puzzle"></i>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <i class="bi bi-house-heart text-6xl text-white/50 drop-shadow-2xl"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── LIST ────────────────────────────────────────────────────── -->
+<div class="flex items-center justify-between mb-6 mt-8">
+    <h2 class="text-xl font-bold text-white tracking-tight">Danh sách tin đăng</h2>
+    
+    <!-- Filter quick links -->
+    <div class="flex gap-2">
+        <a href="{% url 'core:roommate_list' %}"
+           class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border {% if not f_pref_gender %}bg-white/10 border-white/20 text-white{% else %}bg-transparent border-transparent text-white/50 hover:text-white hover:bg-white/5{% endif %}">
+            Tất cả
+        </a>
+        <a href="{% url 'core:roommate_list' %}?pref_gender=M"
+           class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border {% if f_pref_gender == 'M' %}bg-white/10 border-white/20 text-white{% else %}bg-transparent border-transparent text-white/50 hover:text-white hover:bg-white/5{% endif %}">
+            Nam giới
+        </a>
+        <a href="{% url 'core:roommate_list' %}?pref_gender=F"
+           class="px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border {% if f_pref_gender == 'F' %}bg-white/10 border-white/20 text-white{% else %}bg-transparent border-transparent text-white/50 hover:text-white hover:bg-white/5{% endif %}">
+            Nữ giới
+        </a>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for item in posts %}
+    {% with post=item.post score=item.score %}
+    <a href="{% url 'core:roommate_detail' post.id %}" class="group relative flex flex-col rounded-3xl overflow-hidden card-hover transition-all duration-300 hover:-translate-y-1.5 shadow-lg"
+         style="background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%); border: 1px solid rgba(255,255,255,0.08);">
+        
+        <!-- Score Badge -->
+        {% if score is not None %}
+        <div class="absolute top-4 right-4 px-3 py-1.5 rounded-full shadow-lg border flex items-center gap-1.5 z-10 backdrop-blur-md"
+             style="background: rgba(20,20,20,0.8); border-color: oklch(62% 0.26 285);">
+            <i class="bi bi-stars text-sm" style="color: oklch(80% 0.22 85);"></i>
+            <span class="text-xs font-bold bg-clip-text text-transparent" style="background-image: linear-gradient(to right, oklch(85% 0.15 85), oklch(75% 0.2 50));">
+                Hợp {{ score }}%
+            </span>
+        </div>
+        {% endif %}
+
+        <!-- Background subtle pattern -->
+        <div class="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none" 
+             style="background-image: radial-gradient(oklch(68% 0.22 310) 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+        <div class="p-6 flex flex-col h-full relative z-10">
+            <!-- Author Header -->
+            <div class="flex items-center gap-3 mb-4">
+                <div class="relative">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center text-lg font-bold text-white shadow-inner border-2 transition-transform duration-300 group-hover:scale-110"
+                         style="background: linear-gradient(135deg, oklch(58% 0.22 310), oklch(58% 0.22 285)); border-color: rgba(255,255,255,0.1);">
+                        {% if post.author.avatar %}
+                            <img src="{{ post.author.avatar.url }}" alt="{{ post.author.username }}" class="w-full h-full object-cover rounded-full" />
+                        {% else %}
+                            {{ post.author.username|make_list|first|upper }}
+                        {% endif %}
+                    </div>
+                    {% if post.pref_gender == 'F' %}
+                    <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center border-2 border-base-100" style="background: oklch(68% 0.20 320); color: white; font-size: 10px;"><i class="bi bi-gender-female"></i></div>
+                    {% elif post.pref_gender == 'M' %}
+                    <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center border-2 border-base-100" style="background: oklch(62% 0.20 240); color: white; font-size: 10px;"><i class="bi bi-gender-male"></i></div>
+                    {% endif %}
+                </div>
+                <div>
+                    <p class="font-bold text-base text-white group-hover:text-primary transition-colors">{{ post.author.username }}</p>
+                    <p class="text-xs flex items-center gap-1" style="color: rgba(255,255,255,0.4);">
+                        <i class="bi bi-clock"></i> {{ post.created_at|timesince }} trước
+                    </p>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="mb-5 flex-1">
+                <h3 class="font-bold text-lg text-white leading-snug mb-2 line-clamp-2">
+                    {{ post.title }}
+                </h3>
+                <p class="text-sm line-clamp-2 leading-relaxed" style="color: rgba(255,255,255,0.5);">
+                    {{ post.description }}
+                </p>
+            </div>
+
+            <!-- Tags/Info pills -->
+            <div class="flex flex-wrap gap-2 mb-5">
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border"
+                     style="background: rgba(124,58,237,0.05); border-color: rgba(124,58,237,0.15); color: oklch(75% 0.22 285);">
+                    <i class="bi bi-geo-alt"></i> <span class="truncate max-w-[100px]">{{ post.target_area }}</span>
+                </div>
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border"
+                     style="background: rgba(220,100,0,0.05); border-color: rgba(220,100,0,0.15); color: oklch(75% 0.22 50);">
+                    <i class="bi bi-wallet2"></i> {{ post.budget|intcomma }} đ
+                </div>
+                {% if post.pref_smoking %}
+                <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border"
+                     style="background: rgba(56,189,248,0.05); border-color: rgba(56,189,248,0.15); color: oklch(75% 0.18 225);">
+                    <i class="bi bi-wind"></i> Ok hút thuốc
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Footer -->
+            <div class="pt-4 border-t flex items-center justify-between" style="border-color: rgba(255,255,255,0.06);">
+                <span class="text-xs font-medium" style="color: rgba(255,255,255,0.4);">
+                    <i class="bi bi-eye"></i> Nhấn để xem chi tiết
+                </span>
+                <div class="w-8 h-8 rounded-full flex items-center justify-center transition-all group-hover:bg-white/10"
+                     style="color: oklch(68% 0.22 310);">
+                    <i class="bi bi-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </div>
+        </div>
+    </a>
+    {% endwith %}
+
+    {% empty %}
+    <div class="col-span-full py-20 flex flex-col items-center gap-5 text-center">
+        <div class="w-20 h-20 rounded-3xl flex items-center justify-center text-4xl shadow-inner border border-white/5"
+             style="background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)); color: rgba(255,255,255,0.2);">
+            <i class="bi bi-people"></i>
+        </div>
+        <div>
+            <h3 class="text-lg font-bold text-white">Chưa có bài đăng nào</h3>
+            <p class="text-sm mt-1" style="color: rgba(255,255,255,0.4);">Hãy là người đầu tiên đăng tin tìm bạn ở ghép!</p>
+        </div>
+        {% if request.user.is_authenticated %}
+        <a href="{% url 'core:create_roommate_post' %}"
+           class="px-6 py-3 rounded-xl text-sm font-bold text-white flex items-center gap-2 transition-all btn-glow mt-2"
+           style="background: linear-gradient(135deg, oklch(58% 0.22 310), oklch(58% 0.22 285));">
+            <i class="bi bi-pencil-square"></i> Đăng tin ngay
+        </a>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ── PAGINATION ──────────────────────────────────────────── -->
+{% if posts.has_other_pages %}
+<div class="flex justify-center mt-12 mb-6">
+    <div class="flex items-center gap-2 bg-white/5 p-1 rounded-2xl border border-white/10">
+        {% if posts.has_previous %}
+        <a href="?page={{ posts.previous_page_number }}{% if query_params %}&{{ query_params }}{% endif %}"
+           class="w-10 h-10 flex items-center justify-center rounded-xl transition-all hover:bg-white/10"
+           style="color: rgba(255,255,255,0.7);">
+            <i class="bi bi-chevron-left text-sm"></i>
+        </a>
+        {% else %}
+        <div class="w-10 h-10 flex items-center justify-center rounded-xl opacity-25 cursor-not-allowed"
+             style="color: rgba(255,255,255,0.5);">
+            <i class="bi bi-chevron-left text-sm"></i>
+        </div>
+        {% endif %}
+
+        {% for num in posts.paginator.page_range %}
+        {% if posts.number == num %}
+        <button class="w-10 h-10 flex items-center justify-center rounded-xl text-sm font-bold text-white shadow-lg"
+                style="background: linear-gradient(135deg, oklch(58% 0.22 310), oklch(58% 0.22 285));">{{ num }}</button>
+        {% elif num > posts.number|add:'-3' and num < posts.number|add:'3' %}
+        <a href="?page={{ num }}{% if query_params %}&{{ query_params }}{% endif %}"
+           class="w-10 h-10 flex items-center justify-center rounded-xl text-sm font-medium transition-all hover:bg-white/10"
+           style="color: rgba(255,255,255,0.7);">{{ num }}</a>
+        {% endif %}
+        {% endfor %}
+
+        {% if posts.has_next %}
+        <a href="?page={{ posts.next_page_number }}{% if query_params %}&{{ query_params }}{% endif %}"
+           class="w-10 h-10 flex items-center justify-center rounded-xl transition-all hover:bg-white/10"
+           style="color: rgba(255,255,255,0.7);">
+            <i class="bi bi-chevron-right text-sm"></i>
+        </a>
+        {% else %}
+        <div class="w-10 h-10 flex items-center justify-center rounded-xl opacity-25 cursor-not-allowed"
+             style="color: rgba(255,255,255,0.5);">
+            <i class="bi bi-chevron-right text-sm"></i>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

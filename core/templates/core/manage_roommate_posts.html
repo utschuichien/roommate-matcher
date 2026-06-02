@@ -1,0 +1,138 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+{% block title %}Quản lý bài đăng — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-2" style="color: rgba(255,255,255,0.3);">
+                <i class="bi bi-card-checklist" style="color: oklch(68% 0.22 310);"></i> Người thuê
+            </div>
+            <h1 class="text-3xl font-bold text-white tracking-tight">Quản lý bài đăng</h1>
+            <p class="text-sm mt-1" style="color: rgba(255,255,255,0.4);">
+                Bạn đã đăng <span class="font-semibold" style="color: oklch(68% 0.22 310);">{{ posts|length }}</span> tin tìm bạn ở ghép
+            </p>
+        </div>
+        <a href="{% url 'core:create_roommate_post' %}"
+           class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all btn-glow w-full sm:w-auto justify-center"
+           style="background: linear-gradient(135deg, oklch(58% 0.22 310), oklch(58% 0.22 285));">
+            <i class="bi bi-pencil-square"></i> Đăng tin mới
+        </a>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="text-xs uppercase tracking-wider" style="background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.35);">
+                        <th class="text-left px-5 py-3 font-semibold">Tiêu đề bài đăng</th>
+                        <th class="text-left px-4 py-3 font-semibold hidden sm:table-cell">Ngân sách</th>
+                        <th class="text-left px-4 py-3 font-semibold">Trạng thái</th>
+                        <th class="text-right px-5 py-3 font-semibold">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for post in posts %}
+                    <tr class="transition-colors group" style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                        <td class="px-5 py-4">
+                            <a href="{% url 'core:roommate_detail' post.id %}"
+                               class="font-bold text-white hover:text-primary transition-colors line-clamp-1 max-w-xs">
+                                {{ post.title }}
+                            </a>
+                            <div class="text-xs mt-1 flex items-center gap-1.5" style="color: rgba(255,255,255,0.3);">
+                                <i class="bi bi-clock"></i> {{ post.created_at|date:"d/m/Y" }}
+                                <span class="hidden sm:inline">· {{ post.target_area }}</span>
+                            </div>
+                            <div class="text-xs font-bold mt-1 sm:hidden" style="color: oklch(70% 0.25 27);">
+                                {{ post.budget|intcomma }} đ/th
+                            </div>
+                        </td>
+                        <td class="px-4 py-4 hidden sm:table-cell">
+                            <span class="font-bold text-sm" style="color: oklch(70% 0.25 27);">{{ post.budget|intcomma }} đ</span>
+                            <span class="text-xs" style="color: rgba(255,255,255,0.3);">/tháng</span>
+                        </td>
+                        <td class="px-4 py-4">
+                            {% if post.is_active %}
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold"
+                                 style="background: rgba(100,164,62,0.12); color: oklch(72% 0.22 145); border: 1px solid rgba(100,164,62,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full pulse-dot" style="background: oklch(64% 0.22 145);"></span> Đang hiện
+                            </div>
+                            {% else %}
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold"
+                                 style="background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.08);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: rgba(255,255,255,0.3);"></span> Đã ẩn
+                            </div>
+                            {% endif %}
+                        </td>
+                        <td class="px-5 py-4 text-right">
+                            <div class="flex items-center justify-end gap-1.5">
+                                <a href="{% url 'core:roommate_detail' post.id %}"
+                                   class="tooltip tooltip-left w-8 h-8 flex items-center justify-center rounded-xl transition-colors"
+                                   data-tip="Xem bài"
+                                   style="color: rgba(255,255,255,0.4);"
+                                   onmouseover="this.style.color='oklch(70% 0.18 225)'; this.style.background='rgba(56,189,248,0.1)'"
+                                   onmouseout="this.style.color='rgba(255,255,255,0.4)'; this.style.background='transparent'">
+                                    <i class="bi bi-eye-fill text-sm"></i>
+                                </a>
+                                <a href="{% url 'core:edit_roommate_post' post.id %}"
+                                   class="tooltip tooltip-left w-8 h-8 flex items-center justify-center rounded-xl transition-colors"
+                                   data-tip="Sửa bài"
+                                   style="color: rgba(255,255,255,0.4);"
+                                   onmouseover="this.style.color='oklch(68% 0.22 285)'; this.style.background='rgba(124,58,237,0.1)'"
+                                   onmouseout="this.style.color='rgba(255,255,255,0.4)'; this.style.background='transparent'">
+                                    <i class="bi bi-pencil-fill text-sm"></i>
+                                </a>
+                                <form method="POST" action="{% url 'core:toggle_roommate_post_status' post.id %}" class="inline">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="tooltip tooltip-left w-8 h-8 flex items-center justify-center rounded-xl transition-colors"
+                                            data-tip="{% if post.is_active %}Ẩn bài{% else %}Hiện bài{% endif %}"
+                                            style="color: rgba(255,255,255,0.4);"
+                                            onmouseover="this.style.color='oklch(78% 0.22 58)'; this.style.background='rgba(200,150,0,0.1)'"
+                                            onmouseout="this.style.color='rgba(255,255,255,0.4)'; this.style.background='transparent'">
+                                        <i class="bi {% if post.is_active %}bi-eye-slash-fill{% else %}bi-eye-fill{% endif %} text-sm"></i>
+                                    </button>
+                                </form>
+                                <form method="POST" action="{% url 'core:delete_roommate_post' post.id %}" class="inline"
+                                      onsubmit="return confirm('Bạn có chắc chắn muốn xóa bài đăng này không?');">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="tooltip tooltip-left w-8 h-8 flex items-center justify-center rounded-xl transition-colors"
+                                            data-tip="Xóa bài"
+                                            style="color: rgba(255,255,255,0.4);"
+                                            onmouseover="this.style.color='oklch(70% 0.25 27)'; this.style.background='rgba(220,50,50,0.1)'"
+                                            onmouseout="this.style.color='rgba(255,255,255,0.4)'; this.style.background='transparent'">
+                                        <i class="bi bi-trash-fill text-sm"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="py-20 text-center">
+                            <div class="flex flex-col items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl"
+                                     style="background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.15);">
+                                    <i class="bi bi-card-text"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold" style="color: rgba(255,255,255,0.4);">Bạn chưa có bài đăng nào</p>
+                                    <p class="text-sm mt-1" style="color: rgba(255,255,255,0.25);">Hãy đăng tin để tìm bạn ở ghép phù hợp</p>
+                                </div>
+                                <a href="{% url 'core:create_roommate_post' %}"
+                                   class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all btn-glow"
+                                   style="background: linear-gradient(135deg, oklch(58% 0.22 310), oklch(58% 0.22 285));">
+                                    <i class="bi bi-pencil-square"></i> Đăng tin ngay
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,347 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+{% block title %}{{ room.title }} — RoommateMatcher{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<div class="flex items-center gap-2 text-sm mb-6" style="color: rgba(255,255,255,0.3);">
+    <a href="{% url 'core:home' %}" class="hover:text-white transition-colors flex items-center gap-1">
+        <i class="bi bi-house text-xs"></i> Trang chủ
+    </a>
+    <i class="bi bi-chevron-right text-xs"></i>
+    <span class="truncate max-w-xs" style="color: rgba(255,255,255,0.55);">{{ room.title }}</span>
+</div>
+
+<div class="flex flex-col lg:flex-row gap-6 items-start">
+
+    <!-- ── LEFT COLUMN ─────────────────────────────────────────────── -->
+    <div class="flex-1 min-w-0 flex flex-col gap-5">
+
+        <!-- Image card -->
+        <div class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+            {% if room.images.first %}
+            <figure class="relative h-80 sm:h-96 overflow-hidden">
+                <img src="{{ room.images.first.image.url }}" alt="{{ room.title }}"
+                     class="w-full h-full object-cover" />
+                <div class="absolute inset-0"
+                     style="background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 40%);"></div>
+                <!-- Status badge -->
+                <div class="absolute top-4 left-4">
+                    {% if room.status == 'available' %}
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold"
+                         style="background: rgba(100,164,62,0.2); border: 1px solid rgba(100,164,62,0.3); color: oklch(72% 0.22 145); backdrop-filter: blur(8px);">
+                        <span class="w-1.5 h-1.5 rounded-full pulse-dot" style="background: oklch(64% 0.22 145);"></span>
+                        Còn trống
+                    </div>
+                    {% elif room.status == 'rented' %}
+                    <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold"
+                         style="background: rgba(220,50,50,0.2); border: 1px solid rgba(220,50,50,0.3); color: oklch(72% 0.25 27); backdrop-filter: blur(8px);">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(64% 0.25 27);"></span>
+                        Đã thuê
+                    </div>
+                    {% endif %}
+                </div>
+            </figure>
+            {% else %}
+            <div class="h-64 flex flex-col items-center justify-center gap-2"
+                 style="color: rgba(255,255,255,0.15);">
+                <i class="bi bi-image text-5xl"></i>
+                <span class="text-sm">Chưa có ảnh</span>
+            </div>
+            {% endif %}
+
+            <!-- Multiple images strip -->
+            {% if room.images.count > 1 %}
+            <div class="flex gap-2 p-3 overflow-x-auto no-scrollbar">
+                {% for image in room.images.all %}
+                <div class="w-20 h-14 rounded-xl overflow-hidden shrink-0 cursor-pointer ring-1 ring-white/10 hover:ring-primary/50 transition-all">
+                    <img src="{{ image.image.url }}" alt="" class="w-full h-full object-cover" />
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Info card -->
+        <div class="rounded-2xl p-6 flex flex-col gap-4"
+             style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+            <div>
+                <h1 class="text-2xl font-bold text-white leading-snug">{{ room.title }}</h1>
+                <p class="text-sm mt-2 flex items-center gap-1.5" style="color: rgba(255,255,255,0.45);">
+                    <i class="bi bi-geo-alt-fill shrink-0" style="color: oklch(62% 0.26 285);"></i>
+                    {{ room.address }}
+                </p>
+            </div>
+
+            <!-- Amenity chips -->
+            <div class="flex flex-wrap gap-2">
+                <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium"
+                     style="background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6);">
+                    <i class="bi bi-aspect-ratio" style="color: oklch(62% 0.26 285);"></i> {{ room.area }} m²
+                </div>
+                {% if room.has_wifi %}
+                <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium"
+                     style="background: rgba(56,189,248,0.1); color: oklch(72% 0.18 225);">
+                    <i class="bi bi-wifi"></i> WiFi
+                </div>
+                {% endif %}
+                {% if room.has_ac %}
+                <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium"
+                     style="background: rgba(56,189,248,0.1); color: oklch(72% 0.18 210);">
+                    <i class="bi bi-thermometer-snow"></i> Điều hòa
+                </div>
+                {% endif %}
+                {% if room.has_parking %}
+                <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium"
+                     style="background: rgba(251,191,36,0.1); color: oklch(80% 0.22 58);">
+                    <i class="bi bi-p-circle"></i> Để xe
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Description -->
+            <div class="pt-4" style="border-top: 1px solid rgba(255,255,255,0.07);">
+                <h2 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: rgba(255,255,255,0.3);">
+                    Mô tả chi tiết
+                </h2>
+                <div class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.6);">
+                    {{ room.description|linebreaks }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews card -->
+        <div class="rounded-2xl p-6 flex flex-col gap-5"
+             style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+
+            <div class="flex items-center gap-3 pb-4" style="border-bottom: 1px solid rgba(255,255,255,0.07);">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center"
+                     style="background: rgba(251,191,36,0.15); color: oklch(78% 0.22 58);">
+                    <i class="bi bi-star-fill text-sm"></i>
+                </div>
+                <h2 class="font-bold text-white">
+                    Đánh giá & Bình luận
+                    <span class="text-sm font-normal ml-1" style="color: rgba(255,255,255,0.3);">({{ reviews|length }})</span>
+                </h2>
+            </div>
+
+            <!-- Review form -->
+            {% if request.user.is_authenticated %}
+            <div class="rounded-2xl p-4 flex flex-col gap-3"
+                 style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);">
+                <p class="text-xs font-semibold uppercase tracking-wider" style="color: rgba(255,255,255,0.35);">
+                    Viết đánh giá của bạn
+                </p>
+                <form method="POST" class="flex flex-col gap-3">
+                    {% csrf_token %}
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-sm font-semibold" style="color: rgba(255,255,255,0.7);">{{ form.rating.label }}</label>
+                        {{ form.rating }}
+                    </div>
+                    <div class="flex flex-col gap-1.5">{{ form.comment }}</div>
+                    <div class="flex justify-end">
+                        <button type="submit"
+                                class="px-5 py-2 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all btn-glow"
+                                style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                            <i class="bi bi-send-fill"></i> Gửi đánh giá
+                        </button>
+                    </div>
+                </form>
+            </div>
+            {% else %}
+            <div class="flex items-center gap-3 p-3.5 rounded-xl text-sm"
+                 style="background: rgba(79,70,229,0.08); border: 1px solid rgba(79,70,229,0.2); color: rgba(255,255,255,0.5);">
+                <i class="bi bi-info-circle shrink-0" style="color: oklch(70% 0.22 265);"></i>
+                <span>Bạn cần <a href="{% url 'core:login' %}" class="font-semibold hover:underline" style="color: oklch(70% 0.26 285);">đăng nhập</a> để để lại bình luận.</span>
+            </div>
+            {% endif %}
+
+            <!-- Review list -->
+            <div class="flex flex-col gap-3">
+                {% for review in reviews %}
+                <div class="rounded-2xl p-4 flex flex-col gap-2"
+                     style="border: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02);">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl flex items-center justify-center text-sm font-bold text-white"
+                                 style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.22 310));">
+                                {{ review.user.username|make_list|first|upper }}
+                            </div>
+                            <div>
+                                <p class="font-semibold text-sm text-white">{{ review.user.username }}</p>
+                                <p class="text-xs" style="color: rgba(255,255,255,0.3);">{{ review.created_at|date:"d/m/Y · H:i" }}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-0.5 shrink-0">
+                            {% for i in "12345" %}
+                            <i class="bi bi-star-fill text-xs {% if forloop.counter <= review.rating %}text-amber-400{% else %}opacity-20{% endif %} text-white"></i>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% if review.comment %}
+                    <p class="text-sm leading-relaxed pl-11" style="color: rgba(255,255,255,0.6);">{{ review.comment }}</p>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div class="py-10 flex flex-col items-center gap-3 text-center">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl"
+                         style="background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.15);">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+                    <p class="text-sm italic" style="color: rgba(255,255,255,0.3);">Chưa có đánh giá nào. Hãy là người đầu tiên!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- ── RIGHT SIDEBAR ────────────────────────────────────────────── -->
+    <div class="w-full lg:w-80 shrink-0 flex flex-col gap-4 lg:sticky lg:top-20">
+
+        <!-- Price & booking card -->
+        <div class="rounded-2xl overflow-hidden"
+             style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+
+            <!-- Price header -->
+            <div class="p-5" style="background: linear-gradient(135deg, oklch(20% 0.04 285), oklch(18% 0.03 265));">
+                <p class="text-xs font-medium uppercase tracking-wider mb-1" style="color: rgba(255,255,255,0.4);">Giá thuê hàng tháng</p>
+                <div class="flex items-baseline gap-2">
+                    <span class="text-3xl font-bold tracking-tight" style="color: oklch(72% 0.25 27);">
+                        {{ room.price|intcomma }}
+                    </span>
+                    <span class="text-sm" style="color: rgba(255,255,255,0.4);">VNĐ / tháng</span>
+                </div>
+                <div class="mt-2">
+                    {% if room.status == 'available' %}
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold"
+                         style="background: rgba(100,164,62,0.15); color: oklch(72% 0.22 145); border: 1px solid rgba(100,164,62,0.25);">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(64% 0.22 145);"></span> Còn trống
+                    </div>
+                    {% else %}
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold"
+                         style="background: rgba(220,50,50,0.15); color: oklch(72% 0.25 27); border: 1px solid rgba(220,50,50,0.25);">
+                        <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(64% 0.25 27);"></span> Đã thuê
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="p-5 flex flex-col gap-4">
+
+                <!-- Owner info -->
+                <div>
+                    <p class="text-xs font-medium uppercase tracking-wider mb-3" style="color: rgba(255,255,255,0.35);">Thông tin chủ trọ</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-base text-white shrink-0"
+                             style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.22 310));">
+                            {{ room.owner.username|make_list|first|upper }}
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-white">{{ room.owner.username }}</p>
+                            <p class="text-xs" style="color: rgba(255,255,255,0.4);">Chủ trọ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact buttons -->
+                <div class="flex flex-col gap-2">
+                    {% if room.owner.phone_number %}
+                    <a href="tel:{{ room.owner.phone_number }}"
+                       class="w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all btn-glow"
+                       style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                        <i class="bi bi-telephone-fill"></i> {{ room.owner.phone_number }}
+                    </a>
+                    <a href="https://zalo.me/{{ room.owner.phone_number }}" target="_blank"
+                       class="w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 border transition-all hover:bg-white/5"
+                       style="border-color: rgba(56,189,248,0.4); color: oklch(72% 0.18 225);">
+                        <i class="bi bi-chat-dots-fill"></i> Chat Zalo
+                    </a>
+                    {% else %}
+                    <div class="w-full py-3 rounded-xl text-sm font-medium flex items-center justify-center gap-2 opacity-40 cursor-not-allowed"
+                         style="background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5);">
+                        <i class="bi bi-telephone"></i> Chưa cập nhật SĐT
+                    </div>
+                    {% endif %}
+
+                    <!-- Save button -->
+                    {% if not request.user.is_authenticated or request.user.role == 'seeker' %}
+                    <button id="save-btn-{{ room.id }}" onclick="toggleSave({{ room.id }})"
+                            class="w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 border transition-all hover:bg-white/5 mt-1"
+                            style="border-color: rgba(255,255,255,0.12); color: rgba(255,255,255,0.6);">
+                        {% if is_saved %}
+                        <i class="bi bi-heart-fill text-lg" style="color: oklch(70% 0.25 27);"></i>
+                        <span id="save-text-{{ room.id }}" style="color: oklch(70% 0.25 27);">Đã lưu phòng</span>
+                        {% else %}
+                        <i class="bi bi-heart text-lg"></i>
+                        <span id="save-text-{{ room.id }}">Lưu phòng</span>
+                        {% endif %}
+                    </button>
+                    {% endif %}
+                </div>
+
+                <!-- Book appointment -->
+                {% if request.user.is_authenticated and request.user.role == 'seeker' and room.owner_id != request.user.id and room.status == 'available' %}
+                <div class="pt-4 flex flex-col gap-3" style="border-top: 1px solid rgba(255,255,255,0.07);">
+                    <p class="text-xs font-medium uppercase tracking-wider" style="color: rgba(255,255,255,0.35);">
+                        Đặt lịch xem phòng
+                    </p>
+                    <form method="POST" action="{% url 'core:create_appointment' room.id %}" class="flex flex-col gap-2.5">
+                        {% csrf_token %}
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-semibold" style="color: rgba(255,255,255,0.6);">{{ appointment_form.scheduled_at.label }}</label>
+                            {{ appointment_form.scheduled_at }}
+                        </div>
+                        <div class="flex flex-col gap-1.5">{{ appointment_form.note }}</div>
+                        <button type="submit"
+                                class="w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all"
+                                style="background: linear-gradient(135deg, oklch(68% 0.22 220), oklch(64% 0.22 200));">
+                            <i class="bi bi-calendar-check"></i> Đặt lịch ngay
+                        </button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Safety tip -->
+        <div class="flex items-start gap-3 p-4 rounded-2xl text-xs"
+             style="background: rgba(251,191,36,0.06); border: 1px solid rgba(251,191,36,0.15); color: oklch(78% 0.22 58);">
+            <i class="bi bi-shield-check shrink-0 mt-0.5"></i>
+            <span>Hãy gặp mặt trực tiếp và kiểm tra phòng trước khi đặt cọc.</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleSave(roomId) {
+        fetch(`/room/${roomId}/toggle-save/`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+        })
+        .then(response => {
+            if (response.status === 401) { window.location.href = "{% url 'core:login' %}"; return Promise.reject(); }
+            return response.json();
+        })
+        .then(data => {
+            if (data && typeof data.is_saved !== 'undefined') {
+                const btn = document.getElementById('save-btn-' + roomId);
+                const icon = btn.querySelector('i');
+                const text = document.getElementById('save-text-' + roomId);
+                if (data.is_saved) {
+                    icon.className = 'bi bi-heart-fill text-lg';
+                    icon.style.color = 'oklch(70% 0.25 27)';
+                    text.textContent = 'Đã lưu phòng';
+                    text.style.color = 'oklch(70% 0.25 27)';
+                } else {
+                    icon.className = 'bi bi-heart text-lg';
+                    icon.style.color = '';
+                    text.textContent = 'Lưu phòng';
+                    text.style.color = '';
+                }
+            }
+        })
+        .catch(err => console.log(err));
+    }
+</script>
+{% endblock %}

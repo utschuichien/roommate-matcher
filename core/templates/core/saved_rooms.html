@@ -1,0 +1,116 @@
+{% extends 'core/base.html' %}
+{% load humanize %}
+{% block title %}Phòng đã lưu — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-2" style="color: oklch(70% 0.25 27);">
+        <i class="bi bi-heart-fill"></i> Bộ sưu tập của bạn
+    </div>
+    <h1 class="text-3xl font-bold text-white tracking-tight">Phòng đã lưu</h1>
+    <p class="text-sm mt-1" style="color: rgba(255,255,255,0.4);">
+        Bạn đang lưu <span class="font-semibold text-white">{{ saved_items|length }}</span> phòng trọ
+    </p>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for item in saved_items %}
+    <div class="group rounded-2xl overflow-hidden card-hover flex flex-col"
+         style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+
+        <a href="{% url 'core:room_detail' item.room.id %}" class="relative h-48 overflow-hidden block shrink-0">
+            {% if item.room.images.first %}
+            <img src="{{ item.room.images.first.image.url }}" alt="{{ item.room.title }}"
+                 class="w-full h-full object-cover img-zoom" />
+            <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);"></div>
+            {% else %}
+            <div class="w-full h-full flex flex-col items-center justify-center gap-2"
+                 style="color: rgba(255,255,255,0.15);">
+                <i class="bi bi-image text-4xl"></i>
+                <span class="text-xs">Chưa có ảnh</span>
+            </div>
+            {% endif %}
+
+            <!-- Price pill -->
+            <div class="absolute top-3 left-3">
+                <div class="px-2.5 py-1.5 rounded-xl text-xs font-bold"
+                     style="background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); color: oklch(72% 0.25 27);">
+                    {{ item.room.price|intcomma }} đ/th
+                </div>
+            </div>
+
+            <!-- Rented overlay -->
+            {% if item.room.status == 'rented' %}
+            <div class="absolute inset-0 flex items-center justify-center z-10"
+                 style="background: rgba(0,0,0,0.65); backdrop-filter: blur(3px);">
+                <div class="flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-sm"
+                     style="background: rgba(220,50,50,0.2); border: 1px solid rgba(220,50,50,0.4); color: oklch(72% 0.25 27);">
+                    <i class="bi bi-lock-fill"></i> Đã cho thuê
+                </div>
+            </div>
+            {% endif %}
+        </a>
+
+        <div class="p-4 flex flex-col gap-2 flex-1">
+            <a href="{% url 'core:room_detail' item.room.id %}">
+                <h3 class="font-bold text-white text-base leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                    {{ item.room.title }}
+                </h3>
+            </a>
+
+            <p class="text-xs flex items-start gap-1.5" style="color: rgba(255,255,255,0.4);">
+                <i class="bi bi-geo-alt-fill shrink-0 mt-0.5" style="color: oklch(62% 0.26 285);"></i>
+                <span class="line-clamp-1">{{ item.room.address }}</span>
+            </p>
+
+            <div class="flex items-center justify-between mt-auto pt-3" style="border-top: 1px solid rgba(255,255,255,0.06);">
+                <span class="text-xs" style="color: rgba(255,255,255,0.3);">
+                    <i class="bi bi-clock mr-1"></i>Lưu: {{ item.created_at|date:"d/m/Y" }}
+                </span>
+                <button onclick="removeSaved(this, {{ item.room.id }})"
+                        class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all hover:bg-error/10"
+                        style="color: oklch(68% 0.25 27); border: 1px solid rgba(220,50,50,0.2);">
+                    <i class="bi bi-heart-slash"></i> Bỏ lưu
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+    <div class="col-span-full py-20 flex flex-col items-center gap-5 text-center">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl"
+             style="background: rgba(255,255,255,0.04); color: rgba(220,50,50,0.3);">
+            <i class="bi bi-heartbreak"></i>
+        </div>
+        <div>
+            <p class="font-semibold" style="color: rgba(255,255,255,0.4);">Bạn chưa lưu phòng nào</p>
+            <p class="text-sm mt-1" style="color: rgba(255,255,255,0.25);">Hãy lướt tìm và nhấn ❤️ những phòng bạn thích!</p>
+        </div>
+        <a href="{% url 'core:home' %}"
+           class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all btn-glow"
+           style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+            <i class="bi bi-search"></i> Khám phá ngay
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+function removeSaved(btnElement, roomId) {
+    fetch(`/room/${roomId}/toggle-save/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data && typeof data.is_saved !== 'undefined' && !data.is_saved) {
+            const card = btnElement.closest('.group');
+            card.style.transition = 'all 0.3s ease';
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => card.remove(), 300);
+        }
+    });
+}
+</script>
+{% endblock %}

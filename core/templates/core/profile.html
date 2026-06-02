@@ -1,0 +1,231 @@
+{% extends 'core/base.html' %}
+{% block title %}Hồ sơ cá nhân — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-white tracking-tight">Hồ sơ cá nhân</h1>
+        <p class="text-sm mt-1" style="color: rgba(255,255,255,0.4);">Quản lý thông tin cá nhân và thói quen sinh hoạt của bạn.</p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-6">
+
+        <!-- LEFT: Identity card -->
+        <div class="lg:w-72 shrink-0 flex flex-col gap-4">
+            <div class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+
+                <!-- Gradient header banner -->
+                <div class="h-20 relative" style="background: linear-gradient(135deg, oklch(22% 0.05 285), oklch(20% 0.04 310));"></div>
+
+                <div class="px-6 pb-6 -mt-12 flex flex-col items-center text-center gap-4">
+                    <!-- Avatar -->
+                    <div class="relative">
+                        <div class="w-24 h-24 rounded-2xl overflow-hidden ring-4"
+                             style="ring-color: oklch(14% 0.025 265);">
+                            {% if request.user.avatar %}
+                            <img src="{{ request.user.avatar.url }}" alt="Avatar" class="w-full h-full object-cover" />
+                            {% else %}
+                            <img src="https://ui-avatars.com/api/?name={{ request.user.username }}&background=7c3aed&color=ffffff&size=128&bold=true"
+                                 alt="Avatar" />
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Name & username -->
+                    <div>
+                        <h2 class="font-bold text-lg text-white leading-snug">
+                            {% if request.user.last_name or request.user.first_name %}
+                                {{ request.user.last_name }} {{ request.user.first_name }}
+                            {% else %}
+                                {{ request.user.username }}
+                            {% endif %}
+                        </h2>
+                        <p class="text-sm mt-0.5" style="color: rgba(255,255,255,0.4);">@{{ request.user.username }}</p>
+                    </div>
+
+                    <!-- Role badge -->
+                    {% if request.user.role == 'landlord' %}
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold"
+                         style="background: rgba(200,150,0,0.12); color: oklch(78% 0.22 58); border: 1px solid rgba(200,150,0,0.2);">
+                        <i class="bi bi-house-door-fill"></i> Chủ trọ
+                    </div>
+                    {% else %}
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold"
+                         style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285); border: 1px solid rgba(124,58,237,0.2);">
+                        <i class="bi bi-person-workspace"></i> Người thuê phòng
+                    </div>
+                    {% endif %}
+
+                    <div class="w-full h-px" style="background: rgba(255,255,255,0.06);"></div>
+
+                    <!-- Contact info -->
+                    <div class="w-full flex flex-col gap-3 text-left">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0"
+                                 style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285);">
+                                <i class="bi bi-envelope-fill"></i>
+                            </div>
+                            <span class="text-xs truncate" style="color: rgba(255,255,255,0.5);">{{ request.user.email }}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0"
+                                 style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285);">
+                                <i class="bi bi-telephone-fill"></i>
+                            </div>
+                            <span class="text-xs {% if not request.user.phone_number %}italic{% endif %}"
+                                  style="color: {% if request.user.phone_number %}rgba(255,255,255,0.5){% else %}rgba(255,255,255,0.25){% endif %};">
+                                {{ request.user.phone_number|default:"Chưa cập nhật" }}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0"
+                                 style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285);">
+                                <i class="bi bi-gender-ambiguous"></i>
+                            </div>
+                            <span class="text-xs"
+                                  style="color: {% if request.user.gender %}rgba(255,255,255,0.5){% else %}rgba(255,255,255,0.25){% endif %};">
+                                {% if request.user.gender == 'M' %}Nam
+                                {% elif request.user.gender == 'F' %}Nữ
+                                {% else %}Chưa cập nhật{% endif %}
+                            </span>
+                        </div>
+
+                        {% if request.user.is_smoking is not None %}
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0"
+                                 style="background: {% if request.user.is_smoking %}rgba(220,50,50,0.12){% else %}rgba(100,164,62,0.12){% endif %}; color: {% if request.user.is_smoking %}oklch(68% 0.25 27){% else %}oklch(70% 0.22 145){% endif %};">
+                                <i class="bi bi-{% if request.user.is_smoking %}exclamation-circle-fill{% else %}check-circle-fill{% endif %}"></i>
+                            </div>
+                            <span class="text-xs" style="color: rgba(255,255,255,0.5);">
+                                {% if request.user.is_smoking %}Có hút thuốc{% else %}Không hút thuốc{% endif %}
+                            </span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick tip -->
+            <div class="flex items-start gap-3 p-4 rounded-2xl text-xs"
+                 style="background: rgba(124,58,237,0.06); border: 1px solid rgba(124,58,237,0.15); color: rgba(255,255,255,0.45);">
+                <i class="bi bi-lightbulb-fill shrink-0 mt-0.5" style="color: oklch(78% 0.22 58);"></i>
+                <span>Hồ sơ đầy đủ giúp tìm bạn ở ghép phù hợp hơn.</span>
+            </div>
+
+            <!-- Quiz Status Card -->
+            <div class="flex flex-col gap-3 p-4 rounded-2xl"
+                 style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg flex items-center justify-center text-sm"
+                         style="background: rgba(220,100,0,0.12); color: oklch(75% 0.22 50);">
+                        <i class="bi bi-puzzle-fill"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-white">Độ tương thích</p>
+                        {% if request.user.quiz %}
+                            <p class="text-xs" style="color: rgba(255,255,255,0.5);">Đã cập nhật {{ request.user.quiz.updated_at|date:"d/m/Y" }}</p>
+                        {% else %}
+                            <p class="text-xs" style="color: oklch(75% 0.22 50);">Chưa thực hiện</p>
+                        {% endif %}
+                    </div>
+                </div>
+                <p class="text-xs" style="color: rgba(255,255,255,0.4);">
+                    Hoàn thành bộ câu hỏi lối sống để tìm bạn ở ghép phù hợp nhất với bạn.
+                </p>
+                <a href="{% url 'core:update_quiz' %}" class="w-full text-center py-2 rounded-xl text-xs font-semibold transition-all hover:bg-white/5 mt-1"
+                   style="border: 1px solid rgba(220,100,0,0.25); color: oklch(75% 0.22 50);">
+                    {% if request.user.quiz %}Cập nhật câu trả lời{% else %}Làm trắc nghiệm ngay{% endif %}
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT: Edit form -->
+        <div class="flex-1 min-w-0">
+            <div class="rounded-2xl" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                <div class="p-6 sm:p-8 flex flex-col gap-6">
+
+                    <div class="flex items-center gap-3 pb-4" style="border-bottom: 1px solid rgba(255,255,255,0.07);">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-sm"
+                             style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285);">
+                            <i class="bi bi-pencil-fill"></i>
+                        </div>
+                        <h2 class="font-bold text-white">Chỉnh sửa thông tin</h2>
+                    </div>
+
+                    <form method="POST" enctype="multipart/form-data" class="flex flex-col gap-5">
+                        {% csrf_token %}
+
+                        <!-- Họ & Tên -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-sm font-semibold text-white/80" for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }}</label>
+                                {{ form.last_name }}
+                                {% if form.last_name.errors %}<span class="text-xs" style="color: oklch(68% 0.25 27);">{{ form.last_name.errors|join:", " }}</span>{% endif %}
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-sm font-semibold text-white/80" for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}</label>
+                                {{ form.first_name }}
+                                {% if form.first_name.errors %}<span class="text-xs" style="color: oklch(68% 0.25 27);">{{ form.first_name.errors|join:", " }}</span>{% endif %}
+                            </div>
+                        </div>
+
+                        <!-- SĐT & Giới tính -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-sm font-semibold text-white/80" for="{{ form.phone_number.id_for_label }}">{{ form.phone_number.label }}</label>
+                                {{ form.phone_number }}
+                                {% if form.phone_number.errors %}<span class="text-xs" style="color: oklch(68% 0.25 27);">{{ form.phone_number.errors|join:", " }}</span>{% endif %}
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-sm font-semibold text-white/80" for="{{ form.gender.id_for_label }}">{{ form.gender.label }}</label>
+                                {{ form.gender }}
+                                {% if form.gender.errors %}<span class="text-xs" style="color: oklch(68% 0.25 27);">{{ form.gender.errors|join:", " }}</span>{% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Hút thuốc toggle -->
+                        <div class="flex items-center justify-between gap-4 p-4 rounded-2xl"
+                             style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);">
+                            <div>
+                                <p class="text-sm font-semibold text-white">{{ form.is_smoking.label }}</p>
+                                <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.35);">Thông tin này giúp tìm bạn ở ghép phù hợp hơn.</p>
+                            </div>
+                            {{ form.is_smoking }}
+                        </div>
+
+                        <!-- Avatar upload -->
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-sm font-semibold text-white/80" for="{{ form.avatar.id_for_label }}">{{ form.avatar.label }}</label>
+                            <div class="rounded-2xl p-4 flex flex-col items-center gap-2 text-center transition-all cursor-pointer"
+                                 style="border: 2px dashed rgba(255,255,255,0.12);">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background: rgba(124,58,237,0.12); color: oklch(68% 0.22 285);">
+                                    <i class="bi bi-person-circle text-lg"></i>
+                                </div>
+                                <p class="text-xs font-medium" style="color: rgba(255,255,255,0.4);">Chọn ảnh đại diện mới</p>
+                                {{ form.avatar }}
+                            </div>
+                            {% if form.avatar.errors %}<span class="text-xs" style="color: oklch(68% 0.25 27);">{{ form.avatar.errors|join:", " }}</span>{% endif %}
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2"
+                             style="border-top: 1px solid rgba(255,255,255,0.07);">
+                            <p class="text-xs order-2 sm:order-1" style="color: rgba(255,255,255,0.25);">
+                                <i class="bi bi-shield-check mr-1"></i>Thông tin được bảo mật
+                            </p>
+                            <button type="submit"
+                                    class="px-8 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all btn-glow w-full sm:w-auto order-1 sm:order-2"
+                                    style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                                <i class="bi bi-save-fill"></i> Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

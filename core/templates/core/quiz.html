@@ -1,0 +1,59 @@
+{% extends 'core/base.html' %}
+{% block title %}Trắc nghiệm lối sống — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto py-8">
+    <div class="mb-8 text-center fade-up">
+        <h2 class="text-3xl font-bold text-white tracking-tight mb-3">
+            <span class="gradient-text">Trắc nghiệm</span> lối sống
+        </h2>
+        <p class="text-sm" style="color: rgba(255,255,255,0.6);">
+            Trả lời các câu hỏi sau để chúng tôi tính toán mức độ phù hợp giữa bạn và những người ở ghép tiềm năng!
+        </p>
+    </div>
+
+    <form method="POST" action="{% url 'core:update_quiz' %}" 
+          class="rounded-3xl p-6 sm:p-8 flex flex-col gap-6 fade-up fade-up-delay-1"
+          style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+        {% csrf_token %}
+
+        {% if form.errors %}
+        <div class="p-4 rounded-xl mb-4" style="background: rgba(220,50,50,0.1); border: 1px solid rgba(220,50,50,0.2);">
+            <p class="text-sm font-semibold mb-2" style="color: oklch(70% 0.25 27);">Vui lòng kiểm tra lại:</p>
+            <ul class="list-disc pl-5 text-sm" style="color: rgba(255,255,255,0.7);">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for field in form %}
+            <div class="flex flex-col gap-2">
+                <label class="text-sm font-semibold flex items-center gap-2" style="color: rgba(255,255,255,0.85);">
+                    {% for q_field, q_label, q_icon, q_choices in questions %}
+                        {% if q_field == field.name %}
+                            <i class="bi {{ q_icon }}" style="color: oklch(68% 0.22 285);"></i>
+                            {{ q_label }}
+                        {% endif %}
+                    {% endfor %}
+                </label>
+                {{ field }}
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="mt-6 flex justify-end gap-3 pt-6 border-t" style="border-color: rgba(255,255,255,0.1);">
+            <a href="{% url 'core:profile' %}" class="btn btn-outline"
+               style="color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.2);">Hủy</a>
+            <button type="submit" class="btn border-none font-bold text-white btn-glow"
+                    style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                Lưu kết quả <i class="bi bi-check2 ml-1"></i>
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

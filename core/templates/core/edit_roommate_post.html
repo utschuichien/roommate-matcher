@@ -1,0 +1,94 @@
+{% extends 'core/base.html' %}
+{% block title %}Chỉnh sửa tin tìm bạn ở ghép — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto">
+
+    <div class="mb-8">
+        <div class="flex items-center gap-2 text-sm mb-2" style="color: rgba(255,255,255,0.4);">
+            <a href="{% url 'core:manage_roommate_posts' %}" class="hover:text-white transition-colors flex items-center gap-1.5"
+               style="color: oklch(68% 0.22 310);">
+                <i class="bi bi-card-checklist text-xs"></i> Quản lý bài đăng
+            </a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <span>Chỉnh sửa tin</span>
+        </div>
+        <h1 class="text-3xl font-bold text-white tracking-tight">
+            <i class="bi bi-pencil-square mr-2" style="color: oklch(68% 0.22 310);"></i>Chỉnh sửa tin tìm bạn ở ghép
+        </h1>
+        <p class="text-sm mt-1.5" style="color: rgba(255,255,255,0.4);">Cập nhật thông tin để phù hợp với nhu cầu hiện tại của bạn.</p>
+    </div>
+
+    <div class="rounded-2xl p-6 sm:p-8" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+
+        <form method="POST" class="flex flex-col gap-5">
+            {% csrf_token %}
+
+            <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-semibold text-white/80">{{ form.title.label }}</label>
+                {{ form.title }}
+                {% if form.title.errors %}<span class="text-xs" style="color: oklch(68% 0.25 27);">{{ form.title.errors|join:", " }}</span>{% endif %}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-semibold text-white/80">{{ form.target_area.label }}</label>
+                    {{ form.target_area }}
+                    {% if form.target_area.errors %}<span class="text-xs" style="color: oklch(68% 0.25 27);">{{ form.target_area.errors|join:", " }}</span>{% endif %}
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-sm font-semibold text-white/80">{{ form.budget.label }}</label>
+                    {{ form.budget }}
+                    {% if form.budget.errors %}<span class="text-xs" style="color: oklch(68% 0.25 27);">{{ form.budget.errors|join:", " }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="rounded-2xl p-5 flex flex-col gap-4" style="background: rgba(255,255,255,0.04);">
+                <p class="text-xs font-bold uppercase tracking-wider" style="color: rgba(255,255,255,0.35);">
+                    <i class="bi bi-sliders mr-1"></i>Tiêu chí tìm kiếm
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-sm font-semibold text-white/80">{{ form.pref_gender.label }}</label>
+                        {{ form.pref_gender }}
+                    </div>
+                    <div class="flex items-center justify-between p-3 rounded-xl" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);">
+                        <div>
+                            <p class="text-sm font-semibold text-white">{{ form.pref_smoking.label }}</p>
+                            <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.35);">Chấp nhận người hút thuốc</p>
+                        </div>
+                        {{ form.pref_smoking }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+                <label class="text-sm font-semibold text-white/80">{{ form.description.label }}</label>
+                {{ form.description }}
+                {% if form.description.errors %}<span class="text-xs" style="color: oklch(68% 0.25 27);">{{ form.description.errors|join:", " }}</span>{% endif %}
+            </div>
+
+            {% if form.errors %}
+            <div class="flex items-start gap-3 p-4 rounded-2xl text-sm"
+                 style="background: rgba(220,50,50,0.1); border: 1px solid rgba(220,50,50,0.25); color: oklch(70% 0.25 27);">
+                <i class="bi bi-exclamation-circle-fill shrink-0 mt-0.5"></i>
+                <span>Vui lòng kiểm tra lại các trường nhập liệu.</span>
+            </div>
+            {% endif %}
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2" style="border-top: 1px solid rgba(255,255,255,0.07);">
+                <a href="{% url 'core:manage_roommate_posts' %}"
+                   class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm border transition-all hover:bg-white/5 w-full sm:w-auto justify-center"
+                   style="border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.5);">
+                    <i class="bi bi-arrow-left"></i> Quay lại
+                </a>
+                <button type="submit"
+                        class="px-8 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all btn-glow w-full sm:w-auto justify-center"
+                        style="background: linear-gradient(135deg, oklch(58% 0.22 310), oklch(58% 0.22 285));">
+                    <i class="bi bi-floppy-fill"></i> Lưu thay đổi
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends 'core/base.html' %}
+{% block title %}Đăng nhập — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="min-h-[75vh] flex items-center justify-center py-8">
+    <div class="w-full max-w-4xl">
+        <div class="rounded-3xl overflow-hidden flex flex-col lg:flex-row"
+             style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+
+            <!-- Left: Branding panel -->
+            <div class="lg:w-2/5 p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden"
+                 style="background: linear-gradient(145deg, oklch(20% 0.04 285) 0%, oklch(16% 0.03 270) 100%);">
+                <!-- Orb decor -->
+                <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full opacity-30 pointer-events-none"
+                     style="background: radial-gradient(circle, oklch(62% 0.26 285), transparent); filter: blur(40px);"></div>
+                <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full opacity-20 pointer-events-none"
+                     style="background: radial-gradient(circle, oklch(58% 0.22 310), transparent); filter: blur(35px);"></div>
+
+                <div class="relative">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-2.5 mb-10">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center"
+                             style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                            <i class="bi bi-house-heart-fill text-white"></i>
+                        </div>
+                        <span class="font-bold text-base gradient-text-primary">RoommateMatcher</span>
+                    </div>
+
+                    <!-- Tagline -->
+                    <h2 class="text-2xl font-bold text-white leading-snug mb-3">
+                        Chào mừng<br />trở lại! 👋
+                    </h2>
+                    <p class="text-sm leading-relaxed" style="color: rgba(255,255,255,0.45);">
+                        Đăng nhập để tiếp tục tìm kiếm phòng trọ và kết nối với cộng đồng.
+                    </p>
+
+                    <!-- Feature list -->
+                    <div class="mt-8 flex flex-col gap-3">
+                        {% for item in "123" %}
+                        <div class="flex items-center gap-3">
+                            <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
+                                 style="background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.3);">
+                                <i class="bi bi-check text-xs" style="color: oklch(75% 0.22 285);"></i>
+                            </div>
+                            <span class="text-xs" style="color: rgba(255,255,255,0.5);">
+                                {% if forloop.counter == 1 %}Tìm phòng trọ giá tốt, chất lượng
+                                {% elif forloop.counter == 2 %}Kết nối bạn ở ghép phù hợp
+                                {% else %}Đặt lịch xem phòng trực tiếp{% endif %}
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <p class="text-xs relative" style="color: rgba(255,255,255,0.25);">© 2026 RoommateMatcher</p>
+            </div>
+
+            <!-- Right: Login form -->
+            <div class="flex-1 p-8 lg:p-10 flex flex-col justify-center">
+                <div class="max-w-sm mx-auto w-full">
+                    <h1 class="text-2xl font-bold text-white mb-1">Đăng nhập</h1>
+                    <p class="text-sm mb-8" style="color: rgba(255,255,255,0.4);">Nhập thông tin tài khoản của bạn</p>
+
+                    <!-- Error alert -->
+                    {% if form.errors %}
+                    <div class="flex items-center gap-3 p-3.5 rounded-xl mb-5 text-sm"
+                         style="background: rgba(220,50,50,0.1); border: 1px solid rgba(220,50,50,0.25); color: oklch(72% 0.25 27);">
+                        <i class="bi bi-exclamation-circle-fill shrink-0"></i>
+                        <span>Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại.</span>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" class="flex flex-col gap-4">
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-sm font-semibold text-white/80" for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+                            <div class="relative">
+                                {{ field }}
+                                {% if 'password' in field.name %}
+                                <button type="button" onclick="togglePassword(this)"
+                                        class="absolute inset-y-0 right-0 pr-3 flex items-center transition-colors"
+                                        style="color: rgba(255,255,255,0.3);">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                {% endif %}
+                            </div>
+                            {% if field.errors %}
+                            <span class="text-xs flex items-center gap-1" style="color: oklch(70% 0.25 27);">
+                                <i class="bi bi-exclamation-circle shrink-0"></i>
+                                {{ field.errors|join:", " }}
+                            </span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+
+                        <div class="flex justify-end -mt-1">
+                            <a href="#" class="text-xs font-medium hover:underline" style="color: oklch(70% 0.26 285);">Quên mật khẩu?</a>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-3 rounded-xl text-sm font-semibold text-white flex items-center justify-center gap-2 mt-1 btn-glow transition-all"
+                                style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                            <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+                        </button>
+                    </form>
+
+                    <div class="flex items-center gap-3 my-5">
+                        <div class="flex-1 h-px" style="background: rgba(255,255,255,0.07);"></div>
+                        <span class="text-xs" style="color: rgba(255,255,255,0.3);">hoặc</span>
+                        <div class="flex-1 h-px" style="background: rgba(255,255,255,0.07);"></div>
+                    </div>
+
+                    <p class="text-center text-sm" style="color: rgba(255,255,255,0.4);">
+                        Chưa có tài khoản?
+                        <a href="{% url 'core:register' %}" class="font-semibold hover:underline ml-1" style="color: oklch(70% 0.26 285);">
+                            Đăng ký ngay
+                        </a>
+                    </p>
+
+                    <div class="mt-6 text-center">
+                        <a href="{% url 'core:home' %}" class="text-xs inline-flex items-center gap-1 hover:text-white transition-colors" style="color: rgba(255,255,255,0.25);">
+                            <i class="bi bi-arrow-left text-xs"></i> Về trang chủ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword(btn) {
+        const input = btn.previousElementSibling;
+        const icon = btn.querySelector('i');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.replace('bi-eye', 'bi-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.replace('bi-eye-slash', 'bi-eye');
+        }
+    }
+</script>
+{% endblock %}

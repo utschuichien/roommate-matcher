@@ -1,0 +1,36 @@
+from django.urls import path
+from . import views
+app_name = 'core'
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('register/', views.register_view, name='register'), 
+    path('login/', views.login_view, name='login'),         
+    path('logout/', views.logout_view, name='logout'),      
+    path('room/<int:id>/', views.room_detail, name='room_detail'), 
+    path('room/<int:id>/book-appointment/', views.create_appointment, name='create_appointment'),
+    path('room/create/', views.create_room, name='create_room'),
+    path('roommates/', views.roommate_list, name='roommate_list'), 
+    path('roommates/create/', views.create_roommate_post, name='create_roommate_post'), 
+    path('profile/', views.profile_view, name='profile'),
+    path('profile/quiz/', views.update_quiz, name='update_quiz'),
+    path('manage-rooms/', views.manage_rooms, name='manage_rooms'), 
+    path('manage-rooms/edit/<int:id>/', views.edit_room, name='edit_room'),
+    path('manage-rooms/delete/<int:id>/', views.delete_room, name='delete_room'),
+    path('manage-rooms/toggle-status/<int:id>/', views.toggle_room_status, name='toggle_room_status'),
+    path('dashboard/', views.dashboard_view, name='dashboard'),
+    path('roommate/<int:id>/', views.roommate_detail, name='roommate_detail'),
+    path('room/<int:id>/toggle-save/', views.toggle_save_room, name='toggle_save_room'),
+    path('saved-rooms/', views.saved_rooms_view, name='saved_rooms'),
+    path('manage-posts/', views.manage_roommate_posts, name='manage_roommate_posts'),
+    path('manage-posts/edit/<int:id>/', views.edit_roommate_post, name='edit_roommate_post'),
+    path('manage-posts/delete/<int:id>/', views.delete_roommate_post, name='delete_roommate_post'),
+    path('manage-posts/toggle/<int:id>/', views.toggle_roommate_post_status, name='toggle_roommate_post_status'),
+    path('manage-appointments/', views.manage_appointments, name='manage_appointments'),
+    path('manage-appointments/<int:id>/status/', views.update_appointment_status, name='update_appointment_status'),
+    path('my-appointments/', views.my_appointments, name='my_appointments'),
+    path('my-appointments/<int:id>/cancel/', views.cancel_my_appointment, name='cancel_my_appointment'),
+    path('notifications/', views.notifications_view, name='notifications'),
+    path('notifications/<int:id>/read/', views.mark_notification_read, name='mark_notification_read'),
+    path('notifications/read-all/', views.mark_all_notifications_read, name='mark_all_notifications_read'),
+]

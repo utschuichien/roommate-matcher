@@ -1,0 +1,215 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard Quản Trị — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-2" style="color: rgba(255,255,255,0.3);">
+                <i class="bi bi-shield-lock-fill" style="color: oklch(62% 0.26 285);"></i> Admin
+            </div>
+            <h1 class="text-3xl font-bold text-white tracking-tight">Tổng quan Hệ thống</h1>
+            <p class="text-sm mt-1" style="color: rgba(255,255,255,0.4);">Bảng thống kê dữ liệu dành riêng cho Ban Quản trị.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold border"
+             style="background: rgba(124,58,237,0.08); border-color: rgba(124,58,237,0.25); color: oklch(70% 0.26 285);">
+            <span class="w-2 h-2 rounded-full pulse-dot" style="background: oklch(64% 0.22 145);"></span>
+            Dữ liệu thời gian thực
+        </div>
+    </div>
+
+    <!-- Section: Users -->
+    <div class="flex items-center gap-3 mb-4">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center text-sm"
+             style="background: rgba(56,189,248,0.15); color: oklch(70% 0.18 225);">
+            <i class="bi bi-people-fill"></i>
+        </div>
+        <h2 class="font-bold text-white">Người dùng</h2>
+        <div class="flex-1 h-px" style="background: rgba(255,255,255,0.06);"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+
+        <!-- Total users -->
+        <div class="rounded-2xl p-5 flex flex-col gap-4 card-hover"
+             style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+            <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg"
+                     style="background: rgba(124,58,237,0.15); color: oklch(70% 0.26 285);">
+                    <i class="bi bi-person-lines-fill"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium"
+                      style="background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.4);">Tất cả</span>
+            </div>
+            <div>
+                <p class="text-sm font-medium" style="color: rgba(255,255,255,0.5);">Tổng tài khoản</p>
+                <p class="text-4xl font-bold tracking-tight mt-1" style="color: oklch(70% 0.26 285);">{{ total_users }}</p>
+            </div>
+            <p class="text-xs" style="color: rgba(255,255,255,0.3);">Bao gồm cả Admin</p>
+        </div>
+
+        <!-- Landlords -->
+        <div class="rounded-2xl p-5 flex flex-col gap-4 card-hover"
+             style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+            <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg"
+                     style="background: rgba(200,150,0,0.15); color: oklch(78% 0.22 58);">
+                    <i class="bi bi-house-door-fill"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium"
+                      style="background: rgba(200,150,0,0.1); color: oklch(76% 0.22 58); border: 1px solid rgba(200,150,0,0.2);">Landlord</span>
+            </div>
+            <div>
+                <p class="text-sm font-medium" style="color: rgba(255,255,255,0.5);">Chủ trọ</p>
+                <p class="text-4xl font-bold tracking-tight mt-1" style="color: oklch(78% 0.22 58);">{{ total_landlords }}</p>
+            </div>
+            <p class="text-xs" style="color: rgba(255,255,255,0.3);">Người đăng phòng</p>
+        </div>
+
+        <!-- Seekers -->
+        <div class="rounded-2xl p-5 flex flex-col gap-4 card-hover"
+             style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+            <div class="flex items-start justify-between">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-lg"
+                     style="background: rgba(124,58,237,0.15); color: oklch(68% 0.22 310);">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium"
+                      style="background: rgba(124,58,237,0.1); color: oklch(68% 0.22 310); border: 1px solid rgba(124,58,237,0.2);">Seeker</span>
+            </div>
+            <div>
+                <p class="text-sm font-medium" style="color: rgba(255,255,255,0.5);">Người thuê</p>
+                <p class="text-4xl font-bold tracking-tight mt-1" style="color: oklch(68% 0.22 310);">{{ total_seekers }}</p>
+            </div>
+            <p class="text-xs" style="color: rgba(255,255,255,0.3);">Tìm phòng & Ở ghép</p>
+        </div>
+    </div>
+
+    <!-- Bottom grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Room status -->
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-7 h-7 rounded-lg flex items-center justify-center text-sm"
+                     style="background: rgba(100,164,62,0.15); color: oklch(70% 0.22 145);">
+                    <i class="bi bi-buildings-fill"></i>
+                </div>
+                <h2 class="font-bold text-white">Tình trạng Phòng trọ</h2>
+                <div class="flex-1 h-px" style="background: rgba(255,255,255,0.06);"></div>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                <div class="p-5 flex items-center justify-between" style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-sm"
+                             style="background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4);">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Tổng số phòng</p>
+                            <p class="text-xs" style="color: rgba(255,255,255,0.35);">Trên toàn hệ thống</p>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-bold text-white tracking-tight">{{ total_rooms }}</span>
+                </div>
+                <div class="p-5 flex items-center justify-between" style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-sm"
+                             style="background: rgba(100,164,62,0.12); color: oklch(70% 0.22 145);">
+                            <i class="bi bi-door-open-fill"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Đang trống</p>
+                            <p class="text-xs" style="color: rgba(255,255,255,0.35);">Hiển thị trên Trang chủ</p>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight" style="color: oklch(70% 0.22 145);">{{ available_rooms }}</span>
+                </div>
+                <div class="p-5 flex items-center justify-between" style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-sm"
+                             style="background: rgba(220,50,50,0.12); color: oklch(68% 0.25 27);">
+                            <i class="bi bi-door-closed-fill"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Đã cho thuê</p>
+                            <p class="text-xs" style="color: rgba(255,255,255,0.35);">Ẩn khỏi tìm kiếm</p>
+                        </div>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight" style="color: oklch(68% 0.25 27);">{{ rented_rooms }}</span>
+                </div>
+
+                <!-- Occupancy bar -->
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider" style="color: rgba(255,255,255,0.4);">Tỷ lệ lấp đầy</span>
+                        <span class="text-xs font-bold text-white">
+                            {% if total_rooms > 0 %}{% widthratio rented_rooms total_rooms 100 %}%{% else %}0%{% endif %}
+                        </span>
+                    </div>
+                    <div class="w-full h-2 rounded-full overflow-hidden" style="background: rgba(255,255,255,0.08);">
+                        <div class="h-full rounded-full transition-all duration-700"
+                             style="width: {% if total_rooms > 0 %}{% widthratio rented_rooms total_rooms 100 %}{% else %}0{% endif %}%; background: linear-gradient(90deg, oklch(70% 0.22 145), oklch(68% 0.25 27));"></div>
+                    </div>
+                    <div class="flex justify-between mt-1.5">
+                        <span class="text-xs font-medium" style="color: oklch(70% 0.22 145);">{{ available_rooms }} trống</span>
+                        <span class="text-xs font-medium" style="color: oklch(68% 0.25 27);">{{ rented_rooms }} đã thuê</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Community stats -->
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-7 h-7 rounded-lg flex items-center justify-center text-sm"
+                     style="background: rgba(124,58,237,0.15); color: oklch(68% 0.22 285);">
+                    <i class="bi bi-chat-square-text-fill"></i>
+                </div>
+                <h2 class="font-bold text-white">Tương tác & Cộng đồng</h2>
+                <div class="flex-1 h-px" style="background: rgba(255,255,255,0.06);"></div>
+            </div>
+
+            <div class="flex flex-col gap-4">
+                <!-- Roommate posts -->
+                <div class="rounded-2xl p-5 flex items-center gap-4 card-hover"
+                     style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0"
+                         style="background: rgba(124,58,237,0.15); color: oklch(68% 0.22 285);">
+                        <i class="bi bi-person-add"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-white">Bài tìm bạn ở ghép</p>
+                        <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.35);">Đang hoạt động trên hệ thống</p>
+                    </div>
+                    <span class="text-3xl font-bold tracking-tight shrink-0" style="color: oklch(68% 0.22 285);">{{ total_posts }}</span>
+                </div>
+
+                <!-- Reviews -->
+                <div class="rounded-2xl p-5 flex items-center gap-4 card-hover"
+                     style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+                    <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0"
+                         style="background: rgba(251,191,36,0.12); color: oklch(78% 0.22 58);">
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold text-white">Lượt đánh giá</p>
+                        <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.35);">Bình luận từ người dùng</p>
+                    </div>
+                    <span class="text-3xl font-bold tracking-tight shrink-0" style="color: oklch(78% 0.22 58);">{{ total_reviews }}</span>
+                </div>
+
+                <!-- Note -->
+                <div class="flex items-start gap-3 p-4 rounded-2xl text-xs"
+                     style="background: rgba(124,58,237,0.06); border: 1px solid rgba(124,58,237,0.15); color: rgba(255,255,255,0.5);">
+                    <i class="bi bi-info-circle shrink-0 mt-0.5" style="color: oklch(70% 0.26 285);"></i>
+                    <span>Dữ liệu được cập nhật theo thời gian thực từ cơ sở dữ liệu.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

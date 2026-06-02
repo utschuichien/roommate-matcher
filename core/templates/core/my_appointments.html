@@ -1,0 +1,126 @@
+{% extends 'core/base.html' %}
+{% block title %}Lịch hẹn của tôi — RoommateMatcher{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+        <div>
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest mb-2" style="color: rgba(255,255,255,0.3);">
+                <i class="bi bi-calendar2-week" style="color: oklch(62% 0.26 285);"></i> Người thuê
+            </div>
+            <h1 class="text-3xl font-bold text-white tracking-tight">Lịch hẹn của tôi</h1>
+            <p class="text-sm mt-1" style="color: rgba(255,255,255,0.4);">Theo dõi trạng thái các lịch xem phòng đã đặt</p>
+        </div>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);">
+        {% if appointments %}
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead>
+                    <tr class="text-xs uppercase tracking-wider" style="background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.35);">
+                        <th class="text-left px-5 py-3 font-semibold">Phòng</th>
+                        <th class="text-left px-4 py-3 font-semibold hidden sm:table-cell">Chủ trọ</th>
+                        <th class="text-left px-4 py-3 font-semibold">Thời gian hẹn</th>
+                        <th class="text-left px-4 py-3 font-semibold">Trạng thái</th>
+                        <th class="text-right px-5 py-3 font-semibold">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in appointments %}
+                    <tr class="transition-colors group" style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+                        <td class="px-5 py-4">
+                            <a href="{% url 'core:room_detail' item.room.id %}"
+                               class="font-semibold text-sm hover:underline" style="color: oklch(70% 0.26 285);">
+                                {{ item.room.title }}
+                            </a>
+                            <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.35);">
+                                <i class="bi bi-geo-alt mr-1"></i>{{ item.room.address|truncatechars:40 }}
+                            </p>
+                        </td>
+                        <td class="px-4 py-4 hidden sm:table-cell">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold text-white shrink-0"
+                                     style="background: linear-gradient(135deg, oklch(76% 0.22 58), oklch(72% 0.22 45));">
+                                    {{ item.room.owner.username|first|upper }}
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sm text-white">{{ item.room.owner.username }}</p>
+                                    {% if item.room.owner.phone_number %}
+                                    <p class="text-xs" style="color: rgba(255,255,255,0.35);">{{ item.room.owner.phone_number }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-4">
+                            <p class="text-sm font-semibold text-white">{{ item.scheduled_at|date:"d/m/Y H:i" }}</p>
+                            <p class="text-xs mt-0.5" style="color: rgba(255,255,255,0.3);">Đặt: {{ item.created_at|date:"d/m/Y" }}</p>
+                            {% if item.note %}
+                            <p class="text-xs mt-1 italic" style="color: rgba(255,255,255,0.4);">
+                                "{{ item.note|truncatechars:50 }}"
+                            </p>
+                            {% endif %}
+                        </td>
+                        <td class="px-4 py-4">
+                            {% if item.status == 'pending' %}
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold"
+                                  style="background: rgba(200,150,0,0.12); color: oklch(78% 0.22 58); border: 1px solid rgba(200,150,0,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(76% 0.22 58);"></span>Chờ xác nhận
+                            </span>
+                            {% elif item.status == 'confirmed' %}
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold"
+                                  style="background: rgba(100,164,62,0.12); color: oklch(72% 0.22 145); border: 1px solid rgba(100,164,62,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full pulse-dot" style="background: oklch(64% 0.22 145);"></span>Đã xác nhận
+                            </span>
+                            {% elif item.status == 'cancelled' %}
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold"
+                                  style="background: rgba(220,50,50,0.12); color: oklch(70% 0.25 27); border: 1px solid rgba(220,50,50,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(64% 0.25 27);"></span>Đã hủy
+                            </span>
+                            {% else %}
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold"
+                                  style="background: rgba(56,189,248,0.12); color: oklch(72% 0.18 225); border: 1px solid rgba(56,189,248,0.2);">
+                                <span class="w-1.5 h-1.5 rounded-full" style="background: oklch(64% 0.18 225);"></span>Hoàn tất
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td class="px-5 py-4 text-right">
+                            {% if item.status == 'pending' or item.status == 'confirmed' %}
+                            <form method="POST" action="{% url 'core:cancel_my_appointment' item.id %}" class="inline"
+                                  onsubmit="return confirm('Bạn chắc chắn muốn hủy lịch hẹn này?');">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all"
+                                        style="background: rgba(220,50,50,0.12); border: 1px solid rgba(220,50,50,0.2); color: oklch(70% 0.25 27);">
+                                    <i class="bi bi-x-lg mr-1"></i>Hủy lịch
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="text-xs italic" style="color: rgba(255,255,255,0.25);">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="py-20 flex flex-col items-center gap-5 text-center px-6">
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl"
+                 style="background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.15);">
+                <i class="bi bi-calendar2-x"></i>
+            </div>
+            <div>
+                <p class="font-semibold" style="color: rgba(255,255,255,0.4);">Bạn chưa có lịch hẹn nào</p>
+                <p class="text-sm mt-1" style="color: rgba(255,255,255,0.25);">Hãy tìm phòng trọ và đặt lịch xem ngay!</p>
+            </div>
+            <a href="{% url 'core:home' %}"
+               class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white flex items-center gap-2 transition-all btn-glow"
+               style="background: linear-gradient(135deg, oklch(62% 0.26 285), oklch(58% 0.24 265));">
+                <i class="bi bi-search"></i> Tìm phòng ngay
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
